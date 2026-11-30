@@ -3,42 +3,25 @@ const portfolioConfig = {
   discordUserId: "1270007167541575854",
   discordProfileEndpoint: "/.netlify/functions/discord-profile",
   projects: [
+    // Set hidden: true to show the private-project overlay. Game stats are editable below.
     // PROJECT TEMPLATE: copy this object, then replace the example values.
-    
-    {
-      category: "ownership",
-      displayGroup: "studio",
-      featured: true,
-      featuredOrder: 7,
-      title: "FLux",
-      role: "Founder",
-      status: "Active", // optional lifecycle status: "active" or "retired"
-      releaseStatus: "", // optional release stage: "in-dev" or "released"
-      banner: "fluxbanner.png",
-      pfp: "FLUX.png",
-      technology: "",
-      peakCcu: "",
-      totalVisits: "",
-      link: "",
-      discordLink: "https://discord.gg/MWZu7gMrg7",
-    },
+//
 
-        {
-      category: "ownership",
-          displayGroup: "game",
-      title: "Slime : Origin",
-      role: "Owner",
-      status: "Active", // optional lifecycle status: "active" or "retired"
-      releaseStatus: "In Dev", // optional release stage: "in-dev" or "released"
-      banner: "slime.png",
-      pfp: "slime.png",
-      technology: "",
-      peakCcu: "",
-      totalVisits: "",
-      link: "",
-      discordLink: "https://discord.gg/KYDerHx588",
+//   {
+//     category: "ownership",
+//     displayGroup: "game",
+//     title: "Slime : Origin",
+//     role: "Owner",
+//     status: "Active", // optional lifecycle status: "active" or "retired"
+//     banner: "slime.png",
+//     pfp: "slime.png",
+//     technology: "",
+//     peakCcu: "",
+//     totalVisits: "",
+//     link: "",
+//     discordLink: "https://discord.gg/KYDerHx588",
 
-    },
+//   },
     
     {
       category: "management",
@@ -46,9 +29,9 @@ const portfolioConfig = {
       featured: true,
       featuredOrder: 2,
       title: "Oathbound",
+      hidden: true,
       role: "Manager",
       status: "Active",
-      releaseStatus: "In Dev",
       banner: "oathboundbanner.png",
       pfp: "oathboundpfp.png",
       peakCcu: "",
@@ -63,9 +46,9 @@ const portfolioConfig = {
       featured: true,
       featuredOrder: 3,
       title: "Wizardry",
+      hidden: true,
       role: "Community Manager",
       status: "Active",
-      releaseStatus: "In Dev",
       banner: "Wizardrybanner.jpg",
       pfp: "Wizardry.webp",
       peakCcu: "",
@@ -80,7 +63,6 @@ const portfolioConfig = {
       title: "+1 Cut Grass Adventure",
       role: "Content Creator Collector",
       status: "Active",
-      releaseStatus: "Released",
       banner: "+1cut.png",
       pfp: "+1cut.png",
       peakCcu: "13k+",
@@ -93,9 +75,9 @@ const portfolioConfig = {
       category: "management",
       displayGroup: "game",
       title: "Veridian Sea",
+      hidden: true,
       role: "Content Creator Manager",
       status: "Active",
-      releaseStatus: "In Dev",
       banner: "vsbanner.png",
       pfp: "veridiansea.jpg",
       peakCcu: "",
@@ -108,9 +90,13 @@ const portfolioConfig = {
       category: "management",
       displayGroup: "other",
       title: "Masked.bio",
+      hidden: true,
       role: "Platform Coordinator",
       status: "Active",
-      releaseStatus: "In Dev",
+      metrics: [
+        { value: "", label: "Users" },
+        { value: "", label: "Member Count" },
+      ],
       banner: "maskedbiobanner.gif",
       pfp: "maskedbio.webp",
       link: "https://masked.bio/",
@@ -123,6 +109,10 @@ const portfolioConfig = {
       title: "EX Gang",
       role: "Server Manager",
       status: "Active",
+      metrics: [
+        { value: "450k+", label: "Subscribers" },
+        { value: "40k+", label: "Member Count" },
+      ],
       banner: "exgangbanner.png",
       pfp: "exgangpfp.png",
       link: "https://www.youtube.com/channel/UCLLnijhbtcfSDWgI_IQx5tw",
@@ -135,6 +125,9 @@ const portfolioConfig = {
       title: "Ikari No Shisha",
       role: "Operator",
       status: "Retired",
+      metrics: [
+        { value: "40k+", label: "Member Count" },
+      ],
       banner: "ikaribanner.png",
       pfp: "ikari.gif",
       link: "https://aotrcarry.com/",
@@ -149,7 +142,6 @@ const portfolioConfig = {
       title: "Anime Imperial",
       role: "Assistant Manager",
       status: "Active",
-      releaseStatus: "In Dev",
       banner: "aimpbanner.png",
       pfp: "aimppfp.png",
       peakCcu: "",
@@ -158,6 +150,23 @@ const portfolioConfig = {
       discordLink: "https://discord.gg/fuqUrvSFfA"
     },
 
+    {
+      category: "management",
+      displayGroup: "game",
+      featured: true,
+      featuredOrder: 4,
+      title: "Dimension Piece",
+      role: "Community Manager",
+      status: "Active",
+      banner: "dimensionbanner.png",
+      pfp: "dimensionpiece.png",
+      peakCcu: "",
+      totalVisits: "",
+      link: "",
+      discordLink: "https://discord.gg/rentTrnqkJ"
+    },
+
+    // Edit studio metric values and labels here; empty values display as placeholders.
     {
       category: "producer",
       displayGroup: "studio",
@@ -168,8 +177,11 @@ const portfolioConfig = {
       status: "Retired",
       banner: "overtakebanner.png",
       pfp: "overtakepfp.png",
-      peakCcu: "10k+",
-      totalVisits: "8M+",
+      metrics: [
+        { value: "10k+", label: "Peak CCU" },
+        { value: "8M+", label: "Visits" },
+        { value: "5k+", label: "Monthly plays" },
+      ],
       link: "https://ovtk.cc/",
       discordLink: "https://discord.gg/ZD2uQmeHcW"
     },
@@ -179,13 +191,18 @@ const portfolioConfig = {
       displayGroup: "studio",
       featured: true,
       featuredOrder: 4,
-      title: "SDS",
+      title: "Sushi Deluxe Studios",
       role: "Server Management",
       status: "Active",
+      metrics: [
+        { value: "10k+", label: "Playing now" },
+        { value: "112m+", label: "Visits" },
+        { value: "600k+", label: "Monthly plays" },
+      ],
       banner: "SDS.png",
       pfp: "SDS.png",
       link: "https://sushideluxe.gg/",
-      discordLink: "",
+      discordLink: "https://discord.gg/P94yDbt44A",
     },
 
     {
@@ -196,6 +213,9 @@ const portfolioConfig = {
       title: "SNC Management",
       role: "Server Lead",
       status: "Active",
+      metrics: [
+        { value: "10+", label: "Games Managed" },
+      ],
       banner: "sncbanner.png",
       pfp: "sncpfp.png",
       discordLink: "https://discord.gg/ZEE2VaSU9r"
@@ -209,6 +229,11 @@ const portfolioConfig = {
       title: "ACT2",
       role: "Game Designer",
       status: "Active",
+      metrics: [
+        { value: "", label: "Playing now" },
+        { value: "", label: "Visits" },
+        { value: "", label: "Monthly plays" },
+      ],
       pfp: "act2.png",
       banner: "act2banner.jpg",
       link: "https://www.act2studios.co/",
@@ -217,29 +242,22 @@ const portfolioConfig = {
 
     {
       category: "management",
-      displayGroup: "studio",
+      displayGroup: "other",
       featured: true,
       featuredOrder: 7,
       title: "Fame",
       role: "Director",
       status: "Active",
+      metrics: [
+        { value: "1k+", label: "Member Count" },
+      ],
       banner: "famebanner.gif",
       pfp: "Fame.png",
+      tags: ["Exclusive Networking Community"],
       discordLabel: "Exclusive Networking Server",
     },
 
   ],
-};
-
-const projectStatusLabels = {
-  active: "Active",
-  retired: "Retired",
-};
-
-const projectReleaseLabels = {
-  "in-dev": "In Dev",
-  "in-development": "In Dev",
-  released: "Released",
 };
 
 const projectCategories = {
@@ -265,6 +283,7 @@ const emptyWork = document.querySelector("#empty-work");
 const isWorkPage = document.body.dataset.page === "work";
 const navLink = document.querySelector("#nav-discord-link");
 const contactLink = document.querySelector("#contact-discord-link");
+const contactProfileLink = document.querySelector("#contact-profile");
 const videoModal = document.querySelector("#video-modal");
 const videoFrame = document.querySelector("#video-frame");
 
@@ -289,15 +308,26 @@ function updatePortfolio() {
   const validProjects = randomizedProjects.filter((project) =>
     Object.prototype.hasOwnProperty.call(projectCategories, project.category)
       || (!project.category && project.displayGroup === "studio"));
-  const featuredProjects = validProjects
-    .filter((project) => project.featured)
-    .sort((first, second) => first.featuredOrder - second.featuredOrder);
   const projects = isWorkPage
     ? validProjects
-    : [
-      ...featuredProjects.filter((project) => project.displayGroup !== "studio"),
-      ...featuredProjects.filter((project) => project.displayGroup === "studio").slice(0, 2),
-    ].sort((first, second) => first.featuredOrder - second.featuredOrder);
+    : (() => {
+      const sortFeaturedFirst = (first, second) => {
+        const firstOrder = first.featured === true ? first.featuredOrder : Number.POSITIVE_INFINITY;
+        const secondOrder = second.featured === true ? second.featuredOrder : Number.POSITIVE_INFINITY;
+        return (firstOrder ?? Number.POSITIVE_INFINITY) - (secondOrder ?? Number.POSITIVE_INFINITY);
+      };
+      const visibleProjects = portfolioConfig.projects.filter((project) =>
+        validProjects.includes(project) && project.hidden !== true);
+      const games = visibleProjects
+        .filter((project) => project.displayGroup === "game")
+        .sort(sortFeaturedFirst)
+        .slice(0, 3);
+      const studios = visibleProjects
+        .filter((project) => project.displayGroup === "studio")
+        .sort(sortFeaturedFirst)
+        .slice(0, 2);
+      return [...games, ...studios];
+    })();
 
   for (const project of projects) {
     const card = document.querySelector("#project-card-template").content.firstElementChild.cloneNode(true);
@@ -309,38 +339,31 @@ function updatePortfolio() {
     if (isVideoShowcase) card.classList.add("project-card--video-showcase");
     card.querySelector(".project-title").textContent = project.title || "Untitled project";
 
+    const isRobloxLink = /^https?:\/\/(?:www\.)?roblox\.com\//i.test(project.link || "");
+    const hasYoutubePlatform = [project.link, project.video].some((url) =>
+      /^https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(url || ""));
+    const projectType = project.displayGroup === "game"
+      ? "Game"
+      : isStudio ? "Studio" : "Community";
+    const platformTags = [
+      ...(project.displayGroup === "game" || isRobloxLink ? ["Roblox"] : []),
+      ...(project.discordLink || project.discordLabel ? ["Discord"] : []),
+      ...(hasYoutubePlatform ? ["YouTube"] : []),
+    ];
     const tagList = card.querySelector(".project-tag-list");
-    const categoryTag = projectCategories[project.category];
     const tags = [
-      ...(categoryTag ? [categoryTag] : []),
-      ...(Array.isArray(project.tags) ? project.tags : []),
-    ].filter((tag) => typeof tag === "string" && tag.trim());
-    if (tags.length === 0) {
-      tagList.hidden = true;
-    } else {
-      tagList.replaceChildren();
-      for (const tag of tags) {
-        const tagChip = document.createElement("span");
-        tagChip.className = "project-tag";
-        tagChip.textContent = tag;
-        tagList.append(tagChip);
-      }
-    }
-
-    const lifecycleStatus = String(project.status || "").trim().toLowerCase();
-    if (projectStatusLabels[lifecycleStatus]) {
-      const status = card.querySelector(".project-status");
-      status.textContent = projectStatusLabels[lifecycleStatus];
-      status.classList.add(`project-status--${lifecycleStatus}`);
-      status.hidden = false;
-    }
-
-    const releaseStatusKey = String(project.releaseStatus || "").trim().toLowerCase().replace(/\s+/g, "-");
-    if (projectReleaseLabels[releaseStatusKey]) {
-      const releaseStatus = card.querySelector(".project-release-status");
-      releaseStatus.textContent = projectReleaseLabels[releaseStatusKey];
-      releaseStatus.classList.add(`project-release-status--${releaseStatusKey}`);
-      releaseStatus.hidden = false;
+      ...platformTags.map((label) => ({ label, className: "project-platform-tag" })),
+      { label: projectType, className: "project-type-tag" },
+      ...(Array.isArray(project.tags) ? project.tags : [])
+        .filter((tag) => typeof tag === "string" && tag.trim())
+        .map((label) => ({ label, className: "project-custom-tag" })),
+    ];
+    tagList.replaceChildren();
+    for (const tag of tags) {
+      const tagChip = document.createElement("span");
+      tagChip.className = `project-tag ${tag.className}`;
+      tagChip.textContent = tag.label;
+      tagList.append(tagChip);
     }
 
     const banner = card.querySelector(".banner-image");
@@ -360,6 +383,7 @@ function updatePortfolio() {
     const projectIdentity = card.querySelector(".project-banner-identity");
     if (hasProfileIdentity && !isVideoShowcase) {
       projectIdentity.hidden = false;
+      card.querySelector(".project-banner-name").textContent = project.title || "Untitled project";
     }
     if (project.pfp && hasProfileIdentity && !isVideoShowcase) {
       pfp.src = project.pfp;
@@ -411,37 +435,42 @@ function updatePortfolio() {
       attribution.hidden = false;
     }
 
-    const metricDefinitions = [
-      ["peakCcu", "Peak CCU"],
-      ["totalVisits", "Total visits"],
-    ];
+    const metricDefinitions = Array.isArray(project.metrics)
+      ? project.metrics
+      : [
+        { value: project.peakCcu, label: "Peak CCU" },
+        { value: project.totalVisits, label: "Visits" },
+      ];
     const metrics = card.querySelector(".game-metrics");
-    if (!isOther && !isStudio) {
-      for (const [key, label] of metricDefinitions) {
-        const metric = document.createElement("div");
-        metric.className = "game-metric";
-        const value = document.createElement("strong");
-        const caption = document.createElement("span");
-        const metricValue = project[key];
-        if (metricValue === undefined || metricValue === null || metricValue === "") {
-          value.textContent = "In Dev";
-        } else {
-          const numericValue = Number(metricValue);
-          value.textContent = Number.isFinite(numericValue)
-            ? new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(numericValue)
-            : String(metricValue);
-        }
-        caption.textContent = label;
-        metric.append(value, caption);
-        metrics.append(metric);
-      }
+    for (const definition of metricDefinitions) {
+      if (!definition || typeof definition.label !== "string") continue;
+      const label = definition.label.trim();
+      const metricValue = definition.value;
+      const hasMetricValue = metricValue !== undefined && metricValue !== null && metricValue !== "";
+      if (!label || (!hasMetricValue
+        && project.displayGroup !== "game"
+        && project.displayGroup !== "studio"
+        && project.displayGroup !== "other")) continue;
+
+      const metric = document.createElement("div");
+      metric.className = "game-metric";
+      const value = document.createElement("strong");
+      const caption = document.createElement("span");
+      const numericValue = Number(metricValue);
+      value.textContent = !hasMetricValue
+        ? "—"
+        : Number.isFinite(numericValue)
+          ? new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(numericValue)
+          : String(metricValue);
+      caption.textContent = label;
+      metric.append(value, caption);
+      metrics.append(metric);
     }
 
     const projectLink = card.querySelector(".project-link");
     safeExternalLink(projectLink, project.link);
     if (!projectLink.hidden) {
       const linkLabel = projectLink.querySelector(".project-link-label");
-      const isRobloxLink = /^https?:\/\/(?:www\.)?roblox\.com\//i.test(project.link);
       const isYoutubeLink = /^https?:\/\/(?:www\.)?youtube\.com\//i.test(project.link);
       const isWebsiteGroup = isStudio || isOther;
       linkLabel.textContent = project.displayGroup === "game" && isRobloxLink
@@ -464,6 +493,17 @@ function updatePortfolio() {
       const trigger = card.querySelector(".video-trigger");
       trigger.hidden = false;
       trigger.addEventListener("click", () => openVideo(project.video));
+    }
+    if (project.hidden === true) {
+      card.classList.add("project-card--private");
+      card.setAttribute("aria-label", "Private project");
+      card.querySelector(".game-banner").setAttribute("aria-hidden", "true");
+      cardDetails.setAttribute("aria-hidden", "true");
+      card.querySelectorAll("a, button").forEach((control) => {
+        control.tabIndex = -1;
+        control.removeAttribute("href");
+      });
+      card.querySelector(".private-overlay").hidden = false;
     }
     const projectGrid = isStudio ? studioProjectGrid : isOther ? otherProjectGrid : gameProjectGrid;
     projectGrid.append(card);
@@ -564,7 +604,7 @@ function configureDiscordLinks() {
   if (!/^\d{17,20}$/.test(userId)) return;
 
   const profileUrl = `https://discord.com/users/${encodeURIComponent(userId)}`;
-  for (const link of [navLink, contactLink]) {
+  for (const link of [navLink, contactLink, contactProfileLink]) {
     if (link) safeExternalLink(link, profileUrl);
   }
   const label = document.querySelector("#contact-discord-label");
@@ -573,47 +613,15 @@ function configureDiscordLinks() {
   if (note) note.textContent = "Send a message through my Discord profile.";
 }
 
-function loadTransitionAvatar(avatarUrl) {
-  const image = document.querySelector(".page-transition-avatar");
-  if (!image) return Promise.resolve(false);
-  if (!avatarUrl) {
-    image.hidden = true;
-    image.removeAttribute("src");
-    return Promise.resolve(false);
-  }
-
-  return new Promise((resolve) => {
-    let timeoutId;
-    const finish = (loaded) => {
-      window.clearTimeout(timeoutId);
-      image.onload = null;
-      image.onerror = null;
-      image.hidden = !loaded;
-      if (!loaded) image.removeAttribute("src");
-      resolve(loaded);
-    };
-    image.onload = () => finish(true);
-    image.onerror = () => {
-      console.error("Unable to load Discord avatar for the page transition");
-      finish(false);
-    };
-    timeoutId = window.setTimeout(() => {
-      console.error("Timed out loading Discord avatar for the page transition");
-      finish(false);
-    }, 12000);
-    image.src = avatarUrl;
-    if (image.complete) finish(image.naturalWidth > 0);
-  });
-}
-
 function loadProfileAvatar(avatarUrl) {
   const navName = document.querySelector("#nav-discord-name");
-  const displayName = navName ? navName.textContent : "Discord profile";
+  const contactName = document.querySelector("#contact-discord-name");
+  const displayName = contactName ? contactName.textContent : navName ? navName.textContent : "Discord profile";
   const navAvatar = document.querySelector("#nav-avatar");
   const navFallback = document.querySelector("#nav-avatar-fallback");
   const contactAvatar = document.querySelector("#contact-avatar");
   const contactFallback = document.querySelector("#contact-avatar-fallback");
-  const avatarLoads = [loadTransitionAvatar(avatarUrl)];
+  const avatarLoads = [];
   if (navAvatar && navFallback) avatarLoads.push(setAvatar(navAvatar, navFallback, avatarUrl, displayName));
   if (contactAvatar && contactFallback) {
     avatarLoads.push(setAvatar(contactAvatar, contactFallback, avatarUrl, displayName));
@@ -792,23 +800,14 @@ function hslToRgb([hue, saturation, lightness]) {
   return [red, green, blue].map((channel) => Math.round((channel + offset) * 255));
 }
 
-function cssRgb([red, green, blue]) {
-  return `${red}, ${green}, ${blue}`;
-}
-
-function applyThemePalette({ avatarAccent, bannerAccent, bannerShade, sharedHue }) {
+function applyThemePalette() {
   const root = document.documentElement;
-  root.style.setProperty("--accent", `rgb(${cssRgb(avatarAccent)})`);
-  root.style.setProperty("--accent-rgb", cssRgb(avatarAccent));
-  root.style.setProperty("--accent-secondary", `rgb(${cssRgb(bannerAccent)})`);
-  root.style.setProperty("--accent-secondary-rgb", cssRgb(bannerAccent));
-  root.style.setProperty("--nav-tint-start", `rgb(${cssRgb(avatarAccent)})`);
-  root.style.setProperty("--nav-tint-end", `rgb(${cssRgb(bannerShade)})`);
-
-  document.body.style.setProperty("--nav-tint-start", `rgb(${cssRgb(avatarAccent)})`);
-  document.body.style.setProperty("--nav-tint-end", `rgb(${cssRgb(bannerShade)})`);
-  document.body.style.setProperty("--page", `hsl(${sharedHue.toFixed(1)} 25% 7%)`);
-  document.body.style.setProperty("--panel", `hsl(${sharedHue.toFixed(1)} 24% 10%)`);
+  root.style.setProperty("--accent", "#ff6878");
+  root.style.setProperty("--accent-rgb", "255, 104, 120");
+  root.style.setProperty("--accent-secondary", "#ff9a91");
+  root.style.setProperty("--accent-secondary-rgb", "255, 154, 145");
+  root.style.setProperty("--page", "#100b10");
+  root.style.setProperty("--panel", "#1d1319");
 }
 
 function restoreCachedDiscordTheme() {
@@ -908,6 +907,8 @@ async function loadDiscordProfile() {
       for (const name of document.querySelectorAll("#nav-discord-name, #contact-discord-name")) {
         name.textContent = profile.displayName || profile.username;
       }
+      const username = document.querySelector("#contact-discord-username");
+      if (username) username.textContent = `@${profile.username}`;
     }
 
     const pendingLoads = [
@@ -1006,6 +1007,64 @@ function observeReveals(root = document) {
   items.forEach((item) => observer.observe(item));
 }
 
+function animateHeroStats() {
+  const numbers = [...document.querySelectorAll(".hero-stat-card strong[data-count]")];
+  if (numbers.length === 0) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const renderFinalValue = (element, target) => {
+    element.textContent = `${target}${element.dataset.suffix || ""}`;
+  };
+  const animate = (element) => {
+    const target = Number(element.dataset.count);
+    if (!Number.isFinite(target) || target < 0) return;
+    if (prefersReducedMotion) {
+      renderFinalValue(element, target);
+      return;
+    }
+
+    const suffix = element.dataset.suffix || "";
+    const duration = target <= 10 ? 1400 : 1800;
+    let startTime;
+    const tick = (time) => {
+      if (startTime === undefined) startTime = time;
+      const progress = Math.min(1, (time - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 2.2);
+      element.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (progress < 1) {
+        window.requestAnimationFrame(tick);
+      } else {
+        renderFinalValue(element, target);
+      }
+    };
+    window.requestAnimationFrame(tick);
+  };
+
+  if (!prefersReducedMotion) {
+    numbers.forEach((element) => {
+      const target = Number(element.dataset.count);
+      if (Number.isFinite(target) && target >= 0) {
+        element.setAttribute("aria-label", `${target}${element.dataset.suffix || ""}`);
+        element.textContent = `0${element.dataset.suffix || ""}`;
+      }
+    });
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    numbers.forEach(animate);
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      animate(entry.target);
+      currentObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.4 });
+  numbers.forEach((element) => observer.observe(element));
+}
+
 function trackActiveNavigation() {
   const sections = [...document.querySelectorAll("main > section[id]")];
   const navLinks = [...document.querySelectorAll("#nav-links a")];
@@ -1066,15 +1125,12 @@ document.addEventListener("keydown", (event) => {
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 updatePortfolio();
 observeReveals();
+animateHeroStats();
 trackActiveNavigation();
 enableProfileTilt();
 enablePageTransitions();
 restoreCachedDiscordTheme();
-loadDiscordProfile().then(
-  () => document.body.classList.add("profile-ready"),
-  (error) => {
-    console.error("Unable to initialize the Discord profile:", error);
-    document.body.classList.add("profile-ready");
-  }
-);
+loadDiscordProfile().catch((error) => {
+  console.error("Unable to initialize the Discord profile:", error);
+});
 configureDiscordLinks();

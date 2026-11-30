@@ -16,9 +16,9 @@ The fallback theme is black, white, and gray. The loading screen changes to your
 
 Open `portfolio.js` and find `portfolioConfig.projects`. Copy a project object in the array, paste it as a new entry, and replace its values. Separate project objects with commas, save, then refresh.
 
-Projects are grouped into **Games**, **Studios & Discords**, and **Other**. Cards show their **Management**, **Producer**, or **Ownership** category. The home page shows the featured projects, while `work.html` lists every project. Video showcases can play muted in a larger banner preview, with a Watch button over it.
+Projects are grouped into **Games**, **Studios**, and **Other**. Cards show their **Management**, **Producer**, or **Ownership** category. The home page shows the featured projects, while `work.html` lists every project. Video showcases can play muted in a larger banner preview, with a Watch button over it.
 
-- `displayGroup` - `"game"` for a game card, `"studio"` for a Studios & Discords card, or `"other"` for a website or community that doesn't fit those groups. Other cards omit game metrics.
+- `displayGroup` - `"game"` for a game card, `"studio"` for a studio card, or `"other"` for a website or community that doesn't fit those groups.
 - `category` - `"management"` for projects you helped manage, `"producer"` for projects you produce, or `"ownership"` for games or studios you own. The matching category appears on each card; studio entries may omit it.
 - `featured` - set to `true` to show the project on the home page.
 - `featuredOrder` - optional number to set the order of featured projects on the home page.
@@ -30,7 +30,8 @@ Projects are grouped into **Games**, **Studios & Discords**, and **Other**. Card
 - `releaseStatus` - optional release stage: `"in-dev"` or `"released"`. This is shown beside the lifecycle status. `"in-development"` is accepted as an alias for `"in-dev"`.
 - `banner` - optional wide game-card image. If omitted, `image` is used as a backwards-compatible banner; if neither exists, the abstract artwork fallback is shown.
 - `pfp` - optional square studio icon displayed over the banner. If omitted or unavailable, the card shows initials.
-- `peakCcu`, `totalVisits` - optional values. Use accurate numbers (the card formats numeric values compactly, e.g. `12500` as `12.5K`); empty values display **In Dev**. These values are entered manually and are not fetched live.
+- `peakCcu`, `totalVisits` - optional values. Use accurate numbers (the card formats numeric values compactly, e.g. `12500` as `12.5K`); empty values display **—**. These values are entered manually and are not fetched live.
+- `metrics` - optional array of `{ value, label }` entries for editable card stats, such as `Member Count`, `Users`, or `Subscribers`. Empty values display as **—**.
 - `link` - optional public game or project link. Roblox game links are labeled **Play on Roblox**, studio websites **Visit website**, and YouTube links **View channel**.
 - `discordLink` - optional Discord invite link.
 - `discordLabel` - optional non-clickable label shown instead of a Discord invite button when `discordLink` is empty.
