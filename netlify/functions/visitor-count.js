@@ -1,5 +1,5 @@
 const { createHash } = require("node:crypto");
-const { getStore } = require("@netlify/blobs");
+const { connectLambda, getStore } = require("@netlify/blobs");
 
 const visitorIdPattern = /^[\da-f]{8}-([\da-f]{4}-){3}[\da-f]{12}$/i;
 const responseHeaders = {
@@ -50,6 +50,7 @@ exports.handler = async (event) => {
 
   try {
     const visitorHash = createHash("sha256").update(visitorId).digest("hex");
+    connectLambda(event);
     const store = getStore("lyme-portfolio-views");
     await store.set(`visitor/${visitorHash}`, "1", { onlyIfNew: true });
     const { blobs } = await store.list({ prefix: "visitor/" });
