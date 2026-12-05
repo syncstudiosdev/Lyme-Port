@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="home">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
     <title>LyMe | Game Producer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="pfp.jpg" type="image/jpeg">
     <link rel="stylesheet" href="styles.css">
     <script src="portfolio.js" defer></script>
@@ -32,16 +32,36 @@
       </nav>
     </header>
 
+    <nav class="section-nav" aria-label="Page sections">
+      <a href="#home" aria-label="Home" title="Home" aria-current="location"><span></span></a>
+      <a href="#about" aria-label="About" title="About"><span></span></a>
+      <a href="#work" aria-label="Games" title="Games"><span></span></a>
+      <a href="#contact" aria-label="Contact" title="Contact"><span></span></a>
+    </nav>
+
     <main id="main">
       <section class="hero shell" id="home">
         <div class="hero-copy reveal">
-          <p class="hero-status"><span></span> Producer | open to work</p>
-          <h1>Lyme</h1>
-          <h2>I keep game projects moving.</h2>
-          <p class="hero-intro">I manage production, teams and player communities for Roblox projects. I turn ideas into clear plans and help studios ship work people come back to.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">See my work <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" id="hero-discord-link" href="#contact">Shoot me a message <span aria-hidden="true">↗</span></a>
+          <img class="hero-avatar" src="pfp.jpg" alt="LyMe profile picture">
+          <div class="hero-details">
+            <h1>LyMe</h1>
+            <h2 class="hero-role" id="hero-role-heading" aria-label="Game Producer, Community Manager, Project Lead">
+              <span id="hero-typewriter" aria-hidden="true">Game Producer</span><span class="hero-caret" aria-hidden="true"></span>
+            </h2>
+            <nav class="hero-socials" aria-label="Social profiles">
+              <a class="hero-social-link" id="hero-discord-link" href="#" aria-label="Discord" title="Discord" hidden>
+                <img class="hero-social-icon" src="discord.png" alt="">
+                <span class="hero-social-tooltip" aria-hidden="true">Discord</span>
+              </a>
+              <a class="hero-social-link" id="hero-youtube-link" href="#" aria-label="YouTube" title="YouTube" hidden>
+                <img class="hero-social-icon" src="youtube.png" alt="">
+                <span class="hero-social-tooltip" aria-hidden="true">YouTube</span>
+              </a>
+              <a class="hero-social-link" id="hero-tiktok-link" href="#" aria-label="TikTok" title="TikTok" hidden>
+                <img class="hero-social-icon" src="tiktok.png" alt="">
+                <span class="hero-social-tooltip" aria-hidden="true">TikTok</span>
+              </a>
+            </nav>
           </div>
         </div>
         <div class="hero-stats reveal">
@@ -52,46 +72,39 @@
 
       <section class="about-section" id="about">
         <div class="shell">
-          <p class="section-kicker">About</p>
           <div class="about-heading reveal">
-            <h2>The person your team<br>talks to <em>first.</em></h2>
+            <h2>About me</h2>
           </div>
-          <div class="about-copy reveal">
-            <p>I’m a producer and community manager with <strong>experience across Roblox</strong>. I’ve helped studios organize teams, build clear workflows and guide projects from early planning to live operation.</p>
-            <p>My job is simple: players feel heard, moderators feel supported, and developers get clear feedback they can actually ship on. I handle the noise so the team can keep building.</p>
-          </div>
-          <div class="partner-strip reveal" aria-label="Currently working at">
-            <span class="partner-label">Currently working at</span>
-            <div class="partner-list">
-              <a class="partner-tile" href="#work" aria-label="View FAME project">
-                <img src="Fame.png" alt="" loading="lazy"><span>FAME</span>
-              </a>
-              <a class="partner-tile" href="https://discord.gg/ZEE2VaSU9r" target="_blank" rel="noopener noreferrer">
-                <img src="sncpfp.png" alt="" loading="lazy"><span>SNC Management</span><span class="partner-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a class="partner-tile" href="https://sushideluxe.gg/" target="_blank" rel="noopener noreferrer">
-                <img src="SDS.png" alt="" loading="lazy"><span>Sushi Deluxe Studios</span><span class="partner-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
+          <p class="about-description about-glass-card" id="about-description"></p>
+
+          <div class="about-dashboard">
+            <article class="timezone-card about-glass-card reveal" aria-label="Configured timezone">
+              <div class="clock-face" aria-hidden="true">
+                <span class="clock-hand clock-hour" id="timezone-hour-hand"></span>
+                <span class="clock-hand clock-minute" id="timezone-minute-hand"></span>
+                <span class="clock-hand clock-second" id="timezone-second-hand"></span>
+                <span class="clock-pin"></span>
+              </div>
+              <div class="timezone-copy">
+                <p class="widget-kicker">Local time</p>
+                <time class="timezone-time" id="timezone-time">--:--:--</time>
+                <span class="timezone-label" id="timezone-label">UTC</span>
+                <span class="timezone-date" id="timezone-date">Set your timezone in portfolio.js</span>
+              </div>
+            </article>
+
+            <section class="servers-panel reveal" aria-label="Community servers" hidden>
+              <div class="server-grid" id="about-server-grid"></div>
+            </section>
           </div>
 
-          <div class="services" id="what-i-do">
-            <p class="section-kicker">What I do</p>
-            <h2 class="services-title">How I keep a project running</h2>
-            <div class="services-grid reveal">
-              <article><h3>Production planning</h3><p>Clear scopes, milestones and feedback loops that keep ideas moving toward release.</p></article>
-              <article><h3>Community setup</h3><p>Discord structure, roles and onboarding so the server stays organised as it grows.</p></article>
-              <article><h3>Training moderators</h3><p>Rules and workflows that keep moderation, support and administration consistent.</p></article>
-              <article><h3>Events and activity</h3><p>Live events, campaigns and daily activity that give players reasons to return.</p></article>
-            </div>
-          </div>
         </div>
       </section>
 
       <section class="work-section" id="work">
         <div class="shell">
-          <h2 class="work-heading">Projects Worked On</h2>
-          <p class="work-intro">A selection of the games and studios I've worked with.</p>
+          <h2 class="work-heading" id="work-heading" tabindex="-1">Projects Worked On</h2>
+          <p class="work-intro" id="work-intro">A selection of the games and studios I've worked with.</p>
 
           <div id="project-groups">
             <section class="project-group" id="game-project-group" aria-labelledby="games-projects-heading">
@@ -108,7 +121,17 @@
             </section>
           </div>
 
-          <div class="featured-projects-actions reveal"><a class="button button-primary" href="work.html">View all work <span aria-hidden="true">↗</span></a></div>
+          <div class="featured-projects-actions reveal"><button class="button button-primary" id="view-all-work" type="button" aria-controls="all-work-view">View all work <span aria-hidden="true">→</span></button></div>
+          <div id="all-work-view" hidden>
+            <div class="project-grid project-grid--work" id="work-project-grid" aria-live="polite"></div>
+            <nav class="project-carousel-controls" id="project-carousel-controls" aria-label="Project pages" hidden>
+              <button class="project-carousel-arrow" id="project-carousel-previous" type="button" aria-label="Previous project page"><span aria-hidden="true">‹</span></button>
+              <div class="project-carousel-tabs" id="project-carousel-tabs" role="tablist" aria-label="Project pages"></div>
+              <button class="project-carousel-arrow" id="project-carousel-next" type="button" aria-label="Next project page"><span aria-hidden="true">›</span></button>
+            </nav>
+            <div class="all-work-actions"><button class="button button-quiet" id="back-to-featured" type="button"><span aria-hidden="true">←</span> Back to featured</button></div>
+            <div class="empty-work" id="empty-work" hidden>Project details are being gathered.</div>
+          </div>
           <template id="project-card-template">
             <article class="project-card reveal">
               <div class="game-banner">
@@ -141,7 +164,6 @@
               </div>
             </article>
           </template>
-          <div class="empty-work" id="empty-work" hidden>Project details are being gathered.</div>
           <div class="video-modal" id="video-modal" hidden role="dialog" aria-modal="true" aria-label="Project video"><button class="video-close" type="button" aria-label="Close video">×</button><div class="video-frame" id="video-frame"></div></div>
         </div>
       </section>
@@ -161,7 +183,6 @@
           <a class="contact-profile reveal" id="contact-profile" href="#contact-profile" aria-label="Open LyMe's Discord profile">
             <div class="profile-banner">
               <img class="profile-banner-image" id="profile-banner-image" alt="" hidden>
-              <span>GAME PRODUCER · COMMUNITY MANAGER</span>
             </div>
             <div class="profile-content">
               <span class="contact-avatar-wrap">
@@ -169,19 +190,57 @@
                 <span class="contact-avatar-fallback" id="contact-avatar-fallback" aria-hidden="true">LM</span>
               </span>
               <h3 id="contact-discord-name">LyMe</h3>
-              <p class="profile-handle" id="contact-discord-username">Discord profile</p>
-              <div class="profile-tags">
-                <span>Game production</span>
-                <span>Roblox</span>
-                <span>Community management</span>
-              </div>
-              <p class="profile-bio">I help game teams plan, communicate and ship, while building communities players want to return to.</p>
+              <p class="profile-bio"></p>
               <span class="profile-open">View Discord profile <span aria-hidden="true">↗</span></span>
             </div>
           </a>
         </div>
       </section>
     </main>
+
+    <aside class="music-player music-player--floating about-glass-card" aria-label="Music player">
+      <div class="music-spotify-embed" id="music-spotify-embed" hidden></div>
+      <div class="music-track">
+        <img class="music-artwork" id="music-artwork" alt="" hidden>
+        <span class="music-artwork-fallback" id="music-artwork-fallback" aria-hidden="true">♫</span>
+        <div class="music-track-copy">
+          <h3 id="music-title">No track selected</h3>
+          <p id="music-artist">Add a licensed track in portfolio.js</p>
+        </div>
+      </div>
+      <div class="music-controls">
+        <span class="music-time" id="music-current-time">0:00</span>
+        <input class="music-progress" id="music-progress" type="range" min="0" max="100" value="0" aria-label="Track position" disabled>
+        <span class="music-time" id="music-duration">0:00</span>
+      </div>
+      <div class="music-volume-controls" aria-label="Volume controls">
+        <button class="music-volume-toggle" id="music-volume-toggle" type="button" aria-label="Mute audio" aria-pressed="false">
+          <svg id="music-volume-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor"></path>
+            <path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+          </svg>
+          <svg id="music-muted-icon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor"></path>
+            <path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+          </svg>
+        </button>
+        <input class="music-volume-slider" id="music-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+      </div>
+      <button class="music-play-button" id="music-play" type="button" aria-label="Play track" aria-pressed="false" disabled>
+        <span class="music-play-icon" id="music-play-icon" aria-hidden="true">▶</span>
+      </button>
+      <audio id="about-audio" preload="none"></audio>
+      <p class="music-status" id="music-status" aria-live="polite">Add a licensed audio source in portfolio.js to enable playback.</p>
+      <a class="music-spotify-link" id="music-open-spotify" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in Spotify ↗</a>
+    </aside>
+
+    <aside class="visitor-counter" id="visitor-counter" aria-label="Unique site views">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"></path>
+        <circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+      </svg>
+      <span data-visitor-count aria-live="polite" aria-atomic="true">Loading views…</span>
+    </aside>
 
     <footer class="site-footer">
       <div class="shell">

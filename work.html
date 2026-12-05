@@ -8,7 +8,7 @@
     <title>Work | LyMe</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="pfp.jpg" type="image/jpeg">
     <link rel="stylesheet" href="styles.css">
     <script src="portfolio.js" defer></script>
@@ -27,23 +27,14 @@
     <main id="main">
       <section class="work-section work-page-section" id="work">
         <div class="shell">
-          <p class="section-kicker">Games</p>
-          <h1 class="work-heading">Projects I've worked with</h1>
-          <p class="work-intro">Management, production and ownership across games, studios and communities.</p>
-          <div id="project-groups">
-            <section class="project-group" id="game-project-group" aria-labelledby="games-projects-heading">
-              <h2 class="project-group-heading" id="games-projects-heading">Games</h2>
-              <div class="project-grid project-grid--games" id="game-project-grid" aria-live="polite"></div>
-            </section>
-            <section class="project-group" id="studio-project-group" aria-labelledby="studios-projects-heading">
-              <h2 class="project-group-heading" id="studios-projects-heading">Studios</h2>
-              <div class="project-grid project-grid--studios" id="studio-project-grid" aria-live="polite"></div>
-            </section>
-            <section class="project-group" id="other-project-group" aria-labelledby="other-projects-heading">
-              <h2 class="project-group-heading" id="other-projects-heading">Other</h2>
-              <div class="project-grid project-grid--other" id="other-project-grid" aria-live="polite"></div>
-            </section>
-          </div>
+          <h1 class="work-heading">More Games</h1>
+          <p class="work-intro">More projects and collaborations.</p>
+          <div class="project-grid project-grid--work" id="work-project-grid" aria-live="polite"></div>
+          <nav class="project-carousel-controls" id="project-carousel-controls" aria-label="Project pages" hidden>
+            <button class="project-carousel-arrow" id="project-carousel-previous" type="button" aria-label="Previous project page"><span aria-hidden="true">‹</span></button>
+            <div class="project-carousel-tabs" id="project-carousel-tabs" role="tablist" aria-label="Project pages"></div>
+            <button class="project-carousel-arrow" id="project-carousel-next" type="button" aria-label="Next project page"><span aria-hidden="true">›</span></button>
+          </nav>
           <div class="empty-work" id="empty-work" hidden>Project details are being gathered.</div>
           <template id="project-card-template">
             <article class="project-card reveal">
@@ -63,5 +54,12 @@
       </section>
     </main>
     <footer class="site-footer"><div class="shell"><span>© <span id="current-year"></span> LyMe · Game Producer</span><span>Built for games and communities</span></div></footer>
+    <aside class="visitor-counter" id="visitor-counter" aria-label="Unique site views">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"></path>
+        <circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+      </svg>
+      <span data-visitor-count aria-live="polite" aria-atomic="true">Loading views…</span>
+    </aside>
   </body>
 </html>

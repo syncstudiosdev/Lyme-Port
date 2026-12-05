@@ -2,6 +2,32 @@ const portfolioConfig = {
   // Used to link directly to the Discord profile.
   discordUserId: "1270007167541575854",
   discordProfileEndpoint: "/.netlify/functions/discord-profile",
+  visitorCounterEndpoint: "/.netlify/functions/visitor-count",
+  profileQuote: "I help game teams plan, communicate and ship, while building communities players want to return to.",
+  heroRoles: ["Game Producer", "Community Manager", "Project Lead"],
+  heroSocials: {
+    youtube: "https://www.youtube.com/@voguesfinest",
+    tiktok: "https://www.tiktok.com/@voguesfinestfr",
+  },
+  about: {
+    description: "I’m a producer and community manager with experience across Roblox & E - Sports. I’ve helped studios organize teams, build clear workflows and guide projects from early planning to live operation. Players feel heard, moderators feel supported, and developers get clear feedback they can ship.",
+    timeZone: "UTC",
+    //servers: [
+    //{
+    //name: "Vogue",
+    //description: "Vogue is an exclusive networking community for established creators in their field.",
+    //icon: "images/your-server-icon.png",
+    //link: "https://discord.gg/fDFzzerJVA",
+    //linkLabel: "Join server",
+    //},
+    //],
+    music: {
+      title: "Love Me Not",
+      artist: "Ravyn Lenae",
+      artwork: "lovemenot.jpg",
+      source: "LoveMeNot.mp3",
+    },
+  },
   projects: [
     // Set hidden: true to show the private-project overlay. Game stats are editable below.
     // PROJECT TEMPLATE: copy this object, then replace the example values.
@@ -91,7 +117,7 @@ const portfolioConfig = {
       displayGroup: "other",
       title: "Masked.bio",
       hidden: true,
-      role: "Platform Coordinator",
+      role: "Operations Director",
       status: "Active",
       metrics: [
         { value: "", label: "Users" },
@@ -162,7 +188,7 @@ const portfolioConfig = {
       pfp: "dimensionpiece.png",
       peakCcu: "",
       totalVisits: "",
-      link: "",
+      link: "https://www.roblox.com/games/106614865155167/Dimension-Piece",
       discordLink: "https://discord.gg/rentTrnqkJ"
     },
 
@@ -183,6 +209,25 @@ const portfolioConfig = {
         { value: "5k+", label: "Monthly plays" },
       ],
       link: "https://ovtk.cc/",
+      discordLink: "https://discord.gg/ZD2uQmeHcW"
+    },
+
+        {
+      category: "management",
+      displayGroup: "studio",
+      featured: true,
+      featuredOrder: 7,
+      title: "Pixel Interactive",
+      role: "Executive",
+      status: "Active",
+      banner: "pixel interactive.webp",
+      pfp: "pixel interactive.webp",
+      metrics: [
+        { value: "22k+", label: "Peak CCU" },
+        { value: "174M+", label: "Visits" },
+        { value: "3k+", label: "Monthly plays" },
+      ],
+      link: "https://pixel-games.repaintsite.com/",
       discordLink: "https://discord.gg/ZD2uQmeHcW"
     },
 
@@ -278,9 +323,18 @@ const otherProjectGroup = document.querySelector("#other-project-group");
 const gameProjectGrid = document.querySelector("#game-project-grid");
 const studioProjectGrid = document.querySelector("#studio-project-grid");
 const otherProjectGrid = document.querySelector("#other-project-grid");
+const workProjectGrid = document.querySelector("#work-project-grid");
 const projectGroups = document.querySelector("#project-groups");
+const allWorkView = document.querySelector("#all-work-view");
+const featuredProjectsActions = document.querySelector(".featured-projects-actions");
+const viewAllWorkButton = document.querySelector("#view-all-work");
+const backToFeaturedButton = document.querySelector("#back-to-featured");
+const workSection = document.querySelector("#work");
+const workHeading = document.querySelector("#work-heading");
+const workIntro = document.querySelector("#work-intro");
 const emptyWork = document.querySelector("#empty-work");
 const isWorkPage = document.body.dataset.page === "work";
+let showingAllWork = isWorkPage;
 const navLink = document.querySelector("#nav-discord-link");
 const contactLink = document.querySelector("#contact-discord-link");
 const contactProfileLink = document.querySelector("#contact-profile");
@@ -301,14 +355,89 @@ function safeExternalLink(element, url) {
   }
 }
 
+function configureProjectCarousel(grid) {
+  const controls = document.querySelector("#project-carousel-controls");
+  const tabList = document.querySelector("#project-carousel-tabs");
+  const previous = document.querySelector("#project-carousel-previous");
+  const next = document.querySelector("#project-carousel-next");
+  if (!grid || !controls || !tabList || !previous || !next) return;
+
+  const cards = [...grid.children];
+  const pageSize = 4;
+  const pageCount = Math.ceil(cards.length / pageSize);
+  tabList.replaceChildren();
+  controls.hidden = pageCount <= 1;
+
+  if (pageCount <= 1) {
+    cards.forEach((card) => { card.hidden = false; });
+    grid.removeAttribute("role");
+    grid.removeAttribute("aria-labelledby");
+    return;
+  }
+
+  grid.setAttribute("role", "tabpanel");
+  const tabs = [];
+  let animationTimer;
+  for (let page = 0; page < pageCount; page += 1) {
+    const tab = document.createElement("button");
+    tab.className = "project-carousel-tab";
+    tab.id = `project-carousel-tab-${page + 1}`;
+    tab.type = "button";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-label", `Show project page ${page + 1}`);
+    tab.setAttribute("aria-controls", "work-project-grid");
+    tab.addEventListener("click", () => showPage(page, false, page >= activePage ? "next" : "previous"));
+    tabList.append(tab);
+    tabs.push(tab);
+  }
+
+  let activePage = 0;
+  const showPage = (page, focusTab = false, direction = page >= activePage ? "next" : "previous") => {
+    activePage = (page + pageCount) % pageCount;
+    grid.dataset.direction = direction;
+    grid.classList.remove("is-changing");
+    void grid.offsetWidth;
+    grid.classList.add("is-changing");
+    window.clearTimeout(animationTimer);
+    animationTimer = window.setTimeout(() => grid.classList.remove("is-changing"), 450);
+    cards.forEach((card, index) => {
+      card.hidden = Math.floor(index / pageSize) !== activePage;
+    });
+    tabs.forEach((tab, index) => {
+      const isActive = index === activePage;
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+    });
+    grid.setAttribute("aria-labelledby", tabs[activePage].id);
+    if (focusTab) tabs[activePage].focus();
+    observeReveals(grid);
+  };
+
+  previous.onclick = () => showPage(activePage - 1, false, "previous");
+  next.onclick = () => showPage(activePage + 1, false, "next");
+  tabList.onkeydown = (event) => {
+    const currentTab = event.target.closest('[role="tab"]');
+    if (!currentTab) return;
+    const currentIndex = tabs.indexOf(currentTab);
+    let targetIndex;
+    if (event.key === "ArrowRight") targetIndex = currentIndex + 1;
+    else if (event.key === "ArrowLeft") targetIndex = currentIndex - 1;
+    else if (event.key === "Home") targetIndex = 0;
+    else if (event.key === "End") targetIndex = pageCount - 1;
+    else return;
+    event.preventDefault();
+    showPage(targetIndex, true, targetIndex >= activePage ? "next" : "previous");
+  };
+  showPage(0);
+}
+
 function updatePortfolio() {
-  gameProjectGrid.replaceChildren();
-  studioProjectGrid.replaceChildren();
-  otherProjectGrid.replaceChildren();
+  [gameProjectGrid, studioProjectGrid, otherProjectGrid, workProjectGrid]
+    .forEach((grid) => { if (grid) grid.replaceChildren(); });
   const validProjects = randomizedProjects.filter((project) =>
     Object.prototype.hasOwnProperty.call(projectCategories, project.category)
       || (!project.category && project.displayGroup === "studio"));
-  const projects = isWorkPage
+  const projects = showingAllWork
     ? validProjects
     : (() => {
       const sortFeaturedFirst = (first, second) => {
@@ -332,6 +461,7 @@ function updatePortfolio() {
   for (const project of projects) {
     const card = document.querySelector("#project-card-template").content.firstElementChild.cloneNode(true);
     card.classList.add(`project-card--${project.category}`, `project-card--${project.displayGroup}`);
+    if (showingAllWork) card.classList.add("project-card--work");
     const isStudio = project.displayGroup === "studio";
     const isOther = project.displayGroup === "other";
     const hasProfileIdentity = isStudio || isOther;
@@ -457,6 +587,7 @@ function updatePortfolio() {
       const value = document.createElement("strong");
       const caption = document.createElement("span");
       const numericValue = Number(metricValue);
+      if (!hasMetricValue && showingAllWork) continue;
       value.textContent = !hasMetricValue
         ? "—"
         : Number.isFinite(numericValue)
@@ -485,7 +616,7 @@ function updatePortfolio() {
       discordLabel.hidden = false;
     }
     const cardDetails = card.querySelector(".game-card-details");
-    cardDetails.hidden = metrics.children.length === 0
+    cardDetails.hidden = !showingAllWork && metrics.children.length === 0
       && card.querySelector(".project-link").hidden
       && card.querySelector(".discord-server-link").hidden
       && !isStudio;
@@ -505,15 +636,47 @@ function updatePortfolio() {
       });
       card.querySelector(".private-overlay").hidden = false;
     }
-    const projectGrid = isStudio ? studioProjectGrid : isOther ? otherProjectGrid : gameProjectGrid;
-    projectGrid.append(card);
+    const projectGrid = showingAllWork
+      ? workProjectGrid
+      : isStudio ? studioProjectGrid : isOther ? otherProjectGrid : gameProjectGrid;
+    if (projectGrid) projectGrid.append(card);
+  }
+
+  emptyWork.hidden = projects.length > 0;
+  if (showingAllWork) {
+    configureProjectCarousel(workProjectGrid);
+    return;
   }
 
   gameProjectGroup.hidden = !projects.some((project) => project.displayGroup === "game");
   studioProjectGroup.hidden = !projects.some((project) => project.displayGroup === "studio");
   otherProjectGroup.hidden = !projects.some((project) => project.displayGroup === "other");
-  emptyWork.hidden = projects.length > 0;
   observeReveals(projectGroups);
+}
+
+function setHomeWorkView(showAll) {
+  if (isWorkPage || !projectGroups || !allWorkView || !featuredProjectsActions
+    || !workHeading || !workIntro || !workSection) return;
+
+  showingAllWork = showAll;
+  projectGroups.hidden = showAll;
+  allWorkView.hidden = !showAll;
+  featuredProjectsActions.hidden = showAll;
+  workHeading.textContent = showAll ? "More Games" : "Projects Worked On";
+  workIntro.textContent = showAll
+    ? "More projects and collaborations."
+    : "A selection of the games and studios I've worked with.";
+
+  updatePortfolio();
+  const visibleView = showAll ? allWorkView : projectGroups;
+  visibleView.classList.remove("work-view-entering");
+  void visibleView.offsetWidth;
+  visibleView.classList.add("work-view-entering");
+  workHeading.focus({ preventScroll: true });
+  workSection.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start",
+  });
 }
 
 function openVideo(url) {
@@ -613,6 +776,589 @@ function configureDiscordLinks() {
   if (note) note.textContent = "Send a message through my Discord profile.";
 }
 
+function configureHeroSocialLinks() {
+  const userId = portfolioConfig.discordUserId.trim();
+  const links = [
+    ["#hero-discord-link", /^\d{17,20}$/.test(userId) ? `https://discord.com/users/${encodeURIComponent(userId)}` : ""],
+    ["#hero-youtube-link", portfolioConfig.heroSocials.youtube],
+    ["#hero-tiktok-link", portfolioConfig.heroSocials.tiktok],
+  ];
+
+  for (const [selector, url] of links) {
+    const link = document.querySelector(selector);
+    if (!link) continue;
+    link.hidden = true;
+    safeExternalLink(link, typeof url === "string" ? url.trim() : "");
+  }
+}
+
+function initializeHeroTypewriter() {
+  const heading = document.querySelector("#hero-role-heading");
+  const text = document.querySelector("#hero-typewriter");
+  const configuredRoles = portfolioConfig.heroRoles;
+  const roles = Array.isArray(configuredRoles)
+    ? configuredRoles.filter((role) => typeof role === "string" && role.trim()).map((role) => role.trim())
+    : [];
+  if (!heading || !text || !roles.length) return;
+
+  heading.setAttribute("aria-label", roles.join(", "));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reducedMotion.matches) {
+    text.textContent = roles[0];
+    return;
+  }
+
+  let roleIndex = 0;
+  let characterIndex = 0;
+  let deleting = false;
+  const tick = () => {
+    const role = roles[roleIndex];
+    characterIndex += deleting ? -1 : 1;
+    text.textContent = role.slice(0, characterIndex);
+
+    let delay = deleting ? 45 : 95;
+    if (!deleting && characterIndex === role.length) {
+      deleting = true;
+      delay = 1400;
+    } else if (deleting && characterIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      delay = 320;
+    }
+    window.setTimeout(tick, delay);
+  };
+  window.setTimeout(tick, 250);
+}
+
+function configureAboutSection() {
+  const section = document.querySelector(".about-section");
+  if (!section) return;
+
+  const description = section.querySelector("#about-description");
+  if (description) description.textContent = portfolioConfig.about.description;
+  configureTimezone(portfolioConfig.about.timeZone);
+  configureServerCards(portfolioConfig.about.servers);
+  configureMusicPlayer(portfolioConfig.about.music);
+}
+
+function createVisitorId() {
+  if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+    throw new Error("Secure random IDs are not available in this browser");
+  }
+
+  if (typeof window.crypto.randomUUID === "function") {
+    return window.crypto.randomUUID();
+  }
+
+  const bytes = new Uint8Array(16);
+  window.crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+async function configureVisitorCounter() {
+  const counter = document.querySelector("#visitor-counter");
+  const countElement = counter?.querySelector("[data-visitor-count]");
+  if (!counter || !countElement) return;
+
+  let visitorId;
+  try {
+    const storageKey = "lyme-visitor-id-v1";
+    visitorId = localStorage.getItem(storageKey);
+    if (!/^[\da-f]{8}-([\da-f]{4}-){3}[\da-f]{12}$/i.test(visitorId || "")) {
+      visitorId = createVisitorId();
+      localStorage.setItem(storageKey, visitorId);
+    }
+  } catch (error) {
+    countElement.textContent = "Views unavailable";
+    counter.dataset.error = "true";
+    console.error("Visitor counter failed:", error);
+    return;
+  }
+
+  let requestPending = false;
+  let reportedError = "";
+  const updateCount = async () => {
+    if (requestPending) return;
+    requestPending = true;
+
+    try {
+      const response = await fetch(portfolioConfig.visitorCounterEndpoint, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        credentials: "omit",
+        cache: "no-store",
+        body: JSON.stringify({ visitorId }),
+      });
+      let result;
+      try {
+        result = await response.json();
+      } catch (error) {
+        throw new Error("The visitor counter returned invalid JSON", { cause: error });
+      }
+      if (!result || typeof result !== "object" || Array.isArray(result)) {
+        throw new Error("The visitor counter returned an invalid response");
+      }
+      if (!response.ok) {
+        throw new Error(result.error || `Visitor counter request failed: ${response.status}`);
+      }
+      if (!Number.isSafeInteger(result.count) || result.count < 0) {
+        throw new Error("The visitor counter returned an invalid count");
+      }
+
+      countElement.textContent = `${new Intl.NumberFormat().format(result.count)} ${result.count === 1 ? "view" : "views"}`;
+      delete counter.dataset.error;
+      reportedError = "";
+    } catch (error) {
+      countElement.textContent = "Views unavailable";
+      counter.dataset.error = "true";
+      const message = error instanceof Error ? error.message : String(error);
+      if (message !== reportedError) console.error("Visitor counter failed:", error);
+      reportedError = message;
+    } finally {
+      requestPending = false;
+    }
+  };
+
+  await updateCount();
+  window.setInterval(() => {
+    if (document.visibilityState === "visible") void updateCount();
+  }, 60_000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") void updateCount();
+  });
+}
+
+function configureTimezone(timeZone) {
+  const timeElement = document.querySelector("#timezone-time");
+  const dateElement = document.querySelector("#timezone-date");
+  const labelElement = document.querySelector("#timezone-label");
+  const hourHand = document.querySelector("#timezone-hour-hand");
+  const minuteHand = document.querySelector("#timezone-minute-hand");
+  const secondHand = document.querySelector("#timezone-second-hand");
+  if (!timeElement || !dateElement || !labelElement) return;
+
+  labelElement.textContent = timeZone;
+  let timeFormatter;
+  let dateFormatter;
+  try {
+    timeFormatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    });
+    dateFormatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+  } catch (error) {
+    console.error(`Invalid timezone configured in portfolioConfig.about.timeZone: ${timeZone}`, error);
+    timeElement.textContent = "Invalid timezone";
+    dateElement.textContent = "Check the timezone in portfolio.js.";
+    return;
+  }
+
+  const updateClock = () => {
+    const now = new Date();
+    const parts = Object.fromEntries(timeFormatter.formatToParts(now).map(({ type, value }) => [type, value]));
+    const hours = Number(parts.hour);
+    const minutes = Number(parts.minute);
+    const seconds = Number(parts.second);
+    timeElement.textContent = `${parts.hour}:${parts.minute}:${parts.second}`;
+    timeElement.dateTime = now.toISOString();
+    dateElement.textContent = dateFormatter.format(now);
+    if (hourHand) hourHand.style.transform = `translateX(-50%) rotate(${((hours % 12) + minutes / 60) * 30}deg)`;
+    if (minuteHand) minuteHand.style.transform = `translateX(-50%) rotate(${(minutes + seconds / 60) * 6}deg)`;
+    if (secondHand) secondHand.style.transform = `translateX(-50%) rotate(${seconds * 6}deg)`;
+  };
+
+  updateClock();
+  window.setInterval(updateClock, 1000);
+}
+
+function configureServerCards(servers) {
+  const grid = document.querySelector("#about-server-grid");
+  const panel = document.querySelector(".servers-panel");
+  const dashboard = document.querySelector(".about-dashboard");
+  if (!grid || !panel || !dashboard) return;
+  grid.replaceChildren();
+
+  if (!Array.isArray(servers)) {
+    console.error("portfolioConfig.about.servers must be an array");
+    panel.hidden = true;
+    dashboard.classList.add("about-dashboard--without-servers");
+    return;
+  }
+
+  let renderedCount = 0;
+  for (const server of servers) {
+    if (!server || typeof server.name !== "string" || !server.name.trim()) {
+      console.error("Each server in portfolioConfig.about.servers needs a name");
+      continue;
+    }
+
+    const card = document.createElement("article");
+    card.className = "server-card";
+    if (typeof server.banner === "string" && server.banner.trim()) {
+      const banner = document.createElement("img");
+      banner.className = "server-banner";
+      banner.alt = "";
+      banner.setAttribute("aria-hidden", "true");
+      banner.loading = "lazy";
+      banner.addEventListener("error", () => {
+        console.error(`Unable to load banner for server: ${server.name}`);
+        banner.hidden = true;
+      }, { once: true });
+      banner.src = server.banner.trim();
+      card.append(banner);
+    }
+
+    const icon = document.createElement("span");
+    icon.className = "server-icon-fallback";
+    icon.textContent = server.name.trim().slice(0, 2).toUpperCase();
+    if (typeof server.icon === "string" && server.icon.trim()) {
+      const image = document.createElement("img");
+      image.className = "server-icon";
+      image.alt = "";
+      image.loading = "lazy";
+      image.addEventListener("error", () => {
+        console.error(`Unable to load icon for server: ${server.name}`);
+        image.hidden = true;
+        icon.hidden = false;
+      }, { once: true });
+      image.src = server.icon.trim();
+      icon.hidden = true;
+      card.append(image);
+    }
+    card.append(icon);
+
+    const details = document.createElement("div");
+    details.className = "server-details";
+    const title = document.createElement("h4");
+    title.textContent = server.name.trim();
+    details.append(title);
+
+    const stats = document.createElement("div");
+    stats.className = "server-stats";
+    for (const [key, label] of [["online", "online"], ["members", "members"]]) {
+      const value = server[key];
+      const text = typeof value === "number" && Number.isFinite(value)
+        ? value.toLocaleString()
+        : typeof value === "string" ? value.trim() : "";
+      if (!text) continue;
+
+      const stat = document.createElement("span");
+      stat.className = key === "online" ? "server-stat server-stat--online" : "server-stat";
+      stat.textContent = `${text} ${label}`;
+      stats.append(stat);
+    }
+    if (stats.childElementCount > 0) details.append(stats);
+
+    if (typeof server.description === "string" && server.description.trim()) {
+      const summary = document.createElement("p");
+      summary.className = "server-description";
+      summary.textContent = server.description.trim();
+      details.append(summary);
+    }
+    card.append(details);
+
+    if (typeof server.link === "string" && server.link.trim()) {
+      try {
+        const url = new URL(server.link.trim());
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+          throw new Error("Server links must use http or https");
+        }
+        const link = document.createElement("a");
+        link.className = "server-link";
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = typeof server.linkLabel === "string" && server.linkLabel.trim()
+          ? server.linkLabel.trim()
+          : "Join server";
+        link.setAttribute("aria-label", `${link.textContent}: ${server.name.trim()}`);
+        card.append(link);
+      } catch (error) {
+        console.error(`Invalid link for server "${server.name}":`, error);
+      }
+    }
+    if (!card.querySelector(".server-link")) card.classList.add("server-card--without-link");
+
+    grid.append(card);
+    renderedCount += 1;
+  }
+
+  panel.hidden = renderedCount === 0;
+  dashboard.classList.toggle("about-dashboard--without-servers", renderedCount === 0);
+}
+
+function configureMusicPlayer(music) {
+  const audio = document.querySelector("#about-audio");
+  const musicPlayer = document.querySelector(".music-player");
+  const spotifyEmbed = document.querySelector("#music-spotify-embed");
+  const spotifyLink = document.querySelector("#music-open-spotify");
+  const title = document.querySelector("#music-title");
+  const artist = document.querySelector("#music-artist");
+  const artwork = document.querySelector("#music-artwork");
+  const artworkFallback = document.querySelector("#music-artwork-fallback");
+  const playButton = document.querySelector("#music-play");
+  const playIcon = document.querySelector("#music-play-icon");
+  const progress = document.querySelector("#music-progress");
+  const volumeToggle = document.querySelector("#music-volume-toggle");
+  const volumeSlider = document.querySelector("#music-volume");
+  const volumeIcon = document.querySelector("#music-volume-icon");
+  const mutedIcon = document.querySelector("#music-muted-icon");
+  const currentTime = document.querySelector("#music-current-time");
+  const duration = document.querySelector("#music-duration");
+  const status = document.querySelector("#music-status");
+  if (!audio || !musicPlayer || !spotifyEmbed || !spotifyLink || !title || !artist
+    || !artwork || !artworkFallback || !playButton || !playIcon || !progress
+    || !volumeToggle || !volumeSlider || !volumeIcon || !mutedIcon
+    || !currentTime || !duration || !status) return;
+
+  const track = music || {};
+  const source = typeof track.source === "string" ? track.source.trim() : "";
+  const formatTime = (seconds) => {
+    if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+    const minutes = Math.floor(seconds / 60);
+    const remainder = Math.floor(seconds % 60).toString().padStart(2, "0");
+    return `${minutes}:${remainder}`;
+  };
+  title.textContent = typeof track.title === "string" && track.title.trim() ? track.title.trim() : "No track selected";
+  artist.textContent = typeof track.artist === "string" && track.artist.trim()
+    ? track.artist.trim()
+    : "Add a licensed track in portfolio.js";
+
+  let sourceUrl;
+  let spotifyTrackUri = "";
+  if (source) {
+    try {
+      sourceUrl = new URL(source, window.location.href);
+      if (!["https:", "http:", "file:"].includes(sourceUrl.protocol)) {
+        throw new Error("Music source must use http, https, or file");
+      }
+
+      if (sourceUrl.hostname === "open.spotify.com") {
+        const match = sourceUrl.pathname.match(/^\/track\/([A-Za-z0-9]+)\/?$/);
+        if (sourceUrl.protocol !== "https:" || !match) {
+          throw new Error("Spotify source must be an HTTPS track URL");
+        }
+        spotifyTrackUri = `spotify:track:${match[1]}`;
+      }
+    } catch (error) {
+      console.error("Invalid music source configured in portfolioConfig.about.music.source:", error);
+      status.textContent = "Check the music source in portfolio.js.";
+      return;
+    }
+  }
+
+  if (!spotifyTrackUri && typeof track.artwork === "string" && track.artwork.trim()) {
+    artwork.addEventListener("load", () => {
+      artwork.hidden = false;
+      artworkFallback.hidden = true;
+    }, { once: true });
+    artwork.addEventListener("error", () => {
+      console.error("Unable to load the configured music artwork");
+      artwork.hidden = true;
+      artworkFallback.hidden = false;
+    }, { once: true });
+    artwork.src = track.artwork.trim();
+  }
+
+  if (!source) return;
+
+  if (spotifyTrackUri) {
+    musicPlayer.classList.add("music-player--spotify");
+    spotifyEmbed.hidden = false;
+    spotifyLink.href = sourceUrl.href;
+    progress.disabled = true;
+    status.textContent = "Loading Spotify player. Autoplay may be blocked by your browser.";
+
+    window.onSpotifyIframeApiReady = (iframeApi) => {
+      try {
+        iframeApi.createController(
+          spotifyEmbed,
+          { uri: spotifyTrackUri, width: "100%", height: "80" },
+          (controller) => {
+            let durationMilliseconds = 0;
+            let receivedPlaybackUpdate = false;
+            const setStatus = (message) => {
+              if (status.textContent !== message) status.textContent = message;
+            };
+
+            controller.addListener("ready", () => {
+              setStatus("Starting Spotify. If autoplay is blocked, press play in the player.");
+              try {
+                controller.play();
+              } catch (error) {
+                console.warn("Spotify autoplay is unavailable:", error);
+                setStatus("Press play in Spotify to start. Playback continues as you scroll.");
+              }
+              window.setTimeout(() => {
+                if (!receivedPlaybackUpdate) {
+                  setStatus("Press play in Spotify if autoplay is blocked. Playback continues as you scroll.");
+                }
+              }, 3000);
+            });
+
+            controller.addListener("playback_update", (event) => {
+              receivedPlaybackUpdate = true;
+              const positionMilliseconds = Number(event.data.position);
+              durationMilliseconds = Number(event.data.duration);
+              const validDuration = Number.isFinite(durationMilliseconds) && durationMilliseconds > 0;
+              const validPosition = Number.isFinite(positionMilliseconds) && positionMilliseconds >= 0;
+
+              currentTime.textContent = formatTime(validPosition ? positionMilliseconds / 1000 : 0);
+              duration.textContent = formatTime(validDuration ? durationMilliseconds / 1000 : 0);
+              progress.value = validDuration && validPosition
+                ? String(Math.min(100, (positionMilliseconds / durationMilliseconds) * 100))
+                : "0";
+              progress.disabled = !validDuration;
+
+              if (event.data.isBuffering) {
+                setStatus("Buffering Spotify track…");
+              } else if (event.data.isPaused) {
+                setStatus("Press play in Spotify to start. Playback continues as you scroll.");
+              } else {
+                setStatus("Playing on Spotify. Music continues as you scroll.");
+              }
+            });
+
+            progress.addEventListener("input", () => {
+              if (durationMilliseconds > 0) {
+                currentTime.textContent = formatTime(
+                  (Number(progress.value) / 100) * durationMilliseconds / 1000
+                );
+              }
+            });
+            progress.addEventListener("change", () => {
+              if (durationMilliseconds > 0) {
+                controller.seek(Math.round((Number(progress.value) / 100) * durationMilliseconds / 1000));
+              }
+            });
+          }
+        );
+      } catch (error) {
+        console.error("Unable to create the Spotify player:", error);
+        status.textContent = "Unable to load Spotify. Open the track directly instead.";
+        spotifyLink.hidden = false;
+      }
+    };
+
+    const script = document.createElement("script");
+    script.src = "https://open.spotify.com/embed/iframe-api/v1";
+    script.async = true;
+    script.addEventListener("error", () => {
+      console.error("Unable to load the Spotify Embed iFrame API");
+      status.textContent = "Unable to load Spotify. Open the track directly instead.";
+      spotifyLink.hidden = false;
+    }, { once: true });
+    document.head.append(script);
+    return;
+  }
+
+  audio.src = sourceUrl.href;
+  audio.preload = "metadata";
+  playButton.disabled = false;
+  progress.disabled = true;
+  status.textContent = "Starting track. If autoplay is blocked, press play.";
+  const updateProgress = () => {
+    const hasDuration = Number.isFinite(audio.duration) && audio.duration > 0;
+    currentTime.textContent = formatTime(audio.currentTime);
+    duration.textContent = formatTime(audio.duration);
+    progress.value = hasDuration
+      ? String((audio.currentTime / audio.duration) * 100)
+      : "0";
+    progress.disabled = !hasDuration;
+  };
+  const updatePlaybackButton = () => {
+    const isPlaying = !audio.paused;
+    playButton.setAttribute("aria-pressed", String(isPlaying));
+    playButton.setAttribute("aria-label", isPlaying ? "Pause track" : "Play track");
+    playIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+  };
+  let lastAudibleVolume = audio.volume || 1;
+  const updateVolumeControl = () => {
+    const isMuted = audio.muted || audio.volume === 0;
+    volumeSlider.value = isMuted ? "0" : String(audio.volume);
+    volumeToggle.setAttribute("aria-label", isMuted ? "Unmute audio" : "Mute audio");
+    volumeToggle.setAttribute("aria-pressed", String(isMuted));
+    volumeIcon.hidden = isMuted;
+    mutedIcon.hidden = !isMuted;
+  };
+
+  audio.addEventListener("loadedmetadata", updateProgress);
+  audio.addEventListener("timeupdate", updateProgress);
+  audio.addEventListener("volumechange", updateVolumeControl);
+  audio.addEventListener("play", () => {
+    updatePlaybackButton();
+    status.textContent = "Playing track. Music continues as you scroll.";
+  });
+  audio.addEventListener("pause", () => {
+    updatePlaybackButton();
+    if (!audio.ended) status.textContent = "Paused. Press play to resume.";
+  });
+  audio.addEventListener("ended", () => {
+    updatePlaybackButton();
+    updateProgress();
+    status.textContent = "Track finished. Press play to listen again.";
+  });
+  audio.addEventListener("error", () => {
+    console.error("Unable to load the configured music track", audio.error);
+    status.textContent = "Could not load this track. Check the source in portfolio.js.";
+    playButton.disabled = true;
+    progress.disabled = true;
+  });
+  progress.addEventListener("input", () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = (Number(progress.value) / 100) * audio.duration;
+    }
+  });
+  volumeSlider.addEventListener("input", () => {
+    const volume = Number(volumeSlider.value);
+    audio.volume = volume;
+    audio.muted = volume === 0;
+    if (volume > 0) lastAudibleVolume = volume;
+    updateVolumeControl();
+  });
+  volumeToggle.addEventListener("click", () => {
+    if (audio.muted || audio.volume === 0) {
+      audio.volume = lastAudibleVolume;
+      audio.muted = false;
+    } else {
+      lastAudibleVolume = audio.volume;
+      audio.muted = true;
+    }
+    updateVolumeControl();
+  });
+  updateVolumeControl();
+  playButton.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play().catch((error) => {
+        console.error("Unable to play the configured music track:", error);
+        status.textContent = "Playback failed. Check the track source in portfolio.js.";
+      });
+    } else {
+      audio.pause();
+    }
+  });
+  audio.play().catch((error) => {
+    if (error.name === "NotAllowedError") {
+      status.textContent = "Press play to start. Music continues as you scroll.";
+      return;
+    }
+    console.error("Unable to autoplay the configured music track:", error);
+    status.textContent = "Playback failed. Check the track source in portfolio.js.";
+  });
+}
+
 function loadProfileAvatar(avatarUrl) {
   const navName = document.querySelector("#nav-discord-name");
   const contactName = document.querySelector("#contact-discord-name");
@@ -631,7 +1377,7 @@ function loadProfileAvatar(avatarUrl) {
 }
 
 function loadProfileBanner(bannerUrl) {
-  loadHeroBanner(bannerUrl);
+  loadDiscordBannerBackground(bannerUrl);
   const image = document.querySelector("#profile-banner-image");
   if (!image) return Promise.resolve(Boolean(bannerUrl));
   const banner = image.closest(".profile-banner");
@@ -652,7 +1398,7 @@ function loadProfileBanner(bannerUrl) {
         image.hidden = true;
         image.removeAttribute("src");
         banner.classList.remove("has-custom-banner");
-        loadHeroBanner();
+        loadDiscordBannerBackground();
       }
       resolve(loaded);
     };
@@ -678,13 +1424,13 @@ function loadProfileBanner(bannerUrl) {
   });
 }
 
-function loadHeroBanner(bannerUrl) {
+function loadDiscordBannerBackground(bannerUrl) {
   if (!bannerUrl) {
-    document.documentElement.style.setProperty("--hero-banner-image", "none");
+    document.documentElement.style.setProperty("--discord-banner-image", "none");
     return;
   }
   const safeUrl = bannerUrl.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-  document.documentElement.style.setProperty("--hero-banner-image", `url("${safeUrl}")`);
+  document.documentElement.style.setProperty("--discord-banner-image", `url("${safeUrl}")`);
 }
 
 function extractImageColors(imageUrl) {
@@ -802,12 +1548,12 @@ function hslToRgb([hue, saturation, lightness]) {
 
 function applyThemePalette() {
   const root = document.documentElement;
-  root.style.setProperty("--accent", "#ff6878");
-  root.style.setProperty("--accent-rgb", "255, 104, 120");
-  root.style.setProperty("--accent-secondary", "#ff9a91");
-  root.style.setProperty("--accent-secondary-rgb", "255, 154, 145");
-  root.style.setProperty("--page", "#100b10");
-  root.style.setProperty("--panel", "#1d1319");
+  root.style.setProperty("--accent", "#dfe2e8");
+  root.style.setProperty("--accent-rgb", "223, 226, 232");
+  root.style.setProperty("--accent-secondary", "#aeb4bd");
+  root.style.setProperty("--accent-secondary-rgb", "174, 180, 189");
+  root.style.setProperty("--page", "#090a0c");
+  root.style.setProperty("--panel", "#15171b");
 }
 
 function restoreCachedDiscordTheme() {
@@ -907,8 +1653,6 @@ async function loadDiscordProfile() {
       for (const name of document.querySelectorAll("#nav-discord-name, #contact-discord-name")) {
         name.textContent = profile.displayName || profile.username;
       }
-      const username = document.querySelector("#contact-discord-username");
-      if (username) username.textContent = `@${profile.username}`;
     }
 
     const pendingLoads = [
@@ -1068,7 +1812,8 @@ function animateHeroStats() {
 function trackActiveNavigation() {
   const sections = [...document.querySelectorAll("main > section[id]")];
   const navLinks = [...document.querySelectorAll("#nav-links a")];
-  if (!sections.length || !navLinks.length) return;
+  const sectionNavLinks = [...document.querySelectorAll(".section-nav a")];
+  if (!sections.length) return;
 
   const updateSection = () => {
     const marker = window.innerHeight * 0.5;
@@ -1090,6 +1835,11 @@ function trackActiveNavigation() {
       } else if (link.hasAttribute("aria-current")) {
         link.removeAttribute("aria-current");
       }
+    }
+
+    for (const link of sectionNavLinks) {
+      if (link.hash === `#${activeSection.id}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     }
   };
 
@@ -1123,6 +1873,18 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
+const profileBio = document.querySelector(".profile-bio");
+if (profileBio) profileBio.textContent = `“${portfolioConfig.profileQuote}”`;
+if (viewAllWorkButton) {
+  viewAllWorkButton.addEventListener("click", () => setHomeWorkView(true));
+}
+if (backToFeaturedButton) {
+  backToFeaturedButton.addEventListener("click", () => setHomeWorkView(false));
+}
+configureAboutSection();
+configureVisitorCounter();
+initializeHeroTypewriter();
+configureHeroSocialLinks();
 updatePortfolio();
 observeReveals();
 animateHeroStats();
