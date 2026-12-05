@@ -50,7 +50,7 @@ exports.handler = async (event) => {
 
   try {
     const visitorHash = createHash("sha256").update(visitorId).digest("hex");
-    const store = getStore("lyme-portfolio-views", { consistency: "strong" });
+    const store = getStore("lyme-portfolio-views");
     await store.set(`visitor/${visitorHash}`, "1", { onlyIfNew: true });
     const { blobs } = await store.list({ prefix: "visitor/" });
     if (!Array.isArray(blobs)) {

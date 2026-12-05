@@ -8,7 +8,7 @@ Open `index.html` in a browser, or serve this folder with any static file server
 
 ## Visitor counter
 
-The fixed counter appears on the Home and Work pages and counts each browser profile once across the site. It stores a randomly generated ID in local storage and sends it to a Netlify Function; the function stores only a SHA-256 hash of that ID in the `lyme-portfolio-views` Netlify Blobs store. Open pages refresh the total once per minute while visible. The counter does not store IP addresses or use browser fingerprinting. Different browsers or cleared local storage are counted as new visitors.
+The fixed counter appears on the Home and Work pages and counts each browser profile once across the site. It stores a randomly generated ID in local storage and sends it to a Netlify Function; the function stores only a SHA-256 hash of that ID in the `lyme-portfolio-views` Netlify Blobs store. The count uses Blobs' default eventual consistency, so new views can take a short time to appear. Open pages refresh the total once per minute while visible. The counter does not store IP addresses or use browser fingerprinting. Different browsers or cleared local storage are counted as new visitors.
 
 Install dependencies with `npm install` and deploy to Netlify. Netlify Blobs is provisioned automatically; no additional storage credentials are needed. A plain static server cannot run this counter because it does not execute Netlify Functions.
 
