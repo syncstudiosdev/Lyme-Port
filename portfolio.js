@@ -60,30 +60,13 @@ const portfolioConfig = {
       status: "Active",
       banner: "oathboundbanner.png",
       pfp: "oathboundpfp.png",
-      peakCcu: "",
-      totalVisits: "",
-      link: "",
+      peakCcu: "30",
+      totalVisits: "2.5k+",
+      link: "https://www.roblox.com/games/110805664460831/Oathbound",
       discordLink: "https://discord.gg/u4BpEerU6H"
     },
 
     {
-      category: "management",
-      displayGroup: "game",
-      featured: true,
-      featuredOrder: 3,
-      title: "Wizardry",
-      hidden: true,
-      role: "Community Manager",
-      status: "Active",
-      banner: "Wizardrybanner.jpg",
-      pfp: "Wizardry.webp",
-      peakCcu: "",
-      totalVisits: "",
-      link: "",
-      discordLink: "https://discord.gg/qnJD8cjkE5"
-    },
-
-        {
       category: "management",
       displayGroup: "game",
       title: "+1 Cut Grass Adventure",
@@ -95,21 +78,6 @@ const portfolioConfig = {
       totalVisits: "75m+",
       link: "https://www.roblox.com/games/90086669327265/1-Cut-Grass-Adventure",
       discordLink: "https://discord.gg/nN9aPzXcau"
-    },
-
-    {
-      category: "management",
-      displayGroup: "game",
-      title: "Veridian Sea",
-      hidden: true,
-      role: "Content Creator Manager",
-      status: "Active",
-      banner: "vsbanner.png",
-      pfp: "veridiansea.jpg",
-      peakCcu: "",
-      totalVisits: "",
-      link: "",
-      discordLink: "https://discord.gg/nFXRUDYcKf"
     },
 
     {
@@ -186,8 +154,8 @@ const portfolioConfig = {
       status: "Active",
       banner: "dimensionbanner.png",
       pfp: "dimensionpiece.png",
-      peakCcu: "",
-      totalVisits: "",
+      peakCcu: "700+",
+      totalVisits: "50k+",
       link: "https://www.roblox.com/games/106614865155167/Dimension-Piece",
       discordLink: "https://discord.gg/rentTrnqkJ"
     },
@@ -227,7 +195,7 @@ const portfolioConfig = {
         { value: "174M+", label: "Visits" },
         { value: "3k+", label: "Monthly plays" },
       ],
-      link: "https://pixel-games.repaintsite.com/",
+      link: "https://pixel-interactive.netlify.app/",
       discordLink: "https://discord.gg/ZD2uQmeHcW"
     },
 
@@ -1265,7 +1233,8 @@ function configureMusicPlayer(music) {
   }
 
   audio.src = sourceUrl.href;
-  audio.preload = "metadata";
+  audio.autoplay = true;
+  audio.preload = "auto";
   playButton.disabled = false;
   progress.disabled = true;
   status.textContent = "Starting track. If autoplay is blocked, press play.";
