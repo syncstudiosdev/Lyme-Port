@@ -12,11 +12,11 @@ The fixed counter appears on the Home and Work pages and counts each browser pro
 
 Install dependencies with `npm install` and deploy to Netlify. Netlify Blobs is provisioned automatically; no additional storage credentials are needed. A plain static server cannot run this counter because it does not execute Netlify Functions.
 
-Page loads and navigation between pages use a short loading transition that waits for the Discord profile and theme; reduced-motion settings disable the animation.
+Page loads and navigation between pages use a short loading transition that waits for the Discord profile; reduced-motion settings disable the animation.
 
-The home page is arranged as **Home**, **About me**, **What I do**, **Work**, and **Contact**. The Discord banner is used for the home hero when available; without one, the hero uses its gradient background. The dark overlay keeps the text readable.
+The home page is arranged as **Home**, **About me**, and **Work**. The hero uses the local ocean illustration as its background. The Discord profile card shows the avatar and equipped server tag without loading a profile banner.
 
-The fallback theme is black, white, and gray. The loading screen changes to your Discord avatar and derived colors before revealing the page. Game, studio, and other project banners and icons remain in their original colors during fallback; Discord profile colors replace the grayscale theme when available.
+The site theme is black, white, and gray. Game, studio, and other project banners and icons remain in their original colors.
 
 ## Add work cards
 
@@ -87,11 +87,10 @@ In `portfolio.js`, add an object to `portfolioConfig.projects` for each studio o
 
 ## Profile images and links
 
-The navigation and contact profile avatars and the Discord banner are fetched through the Netlify Discord profile function. Set `DISCORD_API_TOKEN` in Netlify's environment variables, and keep `discordUserId` set in `portfolio.js`. The API token is never sent to the browser. The hero portrait uses the local `pfp.jpg` file and its background uses the original grayscale ocean illustration in `hero-ocean.svg`. The Discord banner styles the About background. `webicon.jpg` is the favicon. The site samples one accent color from the avatar and two from the banner, then harmonizes them for the site's color theme. The last successful palette is cached for the current browser tab, so it remains in use during page navigation. The page transition remains visible until profile loading completes or fails.
+The Discord avatar and equipped primary-guild tag are fetched through the Netlify Discord profile function. Set `DISCORD_API_TOKEN` in Netlify's environment variables, and keep `discordUserId` set in `portfolio.js`. The API token is never sent to the browser. The function does not load profile banners. The hero portrait uses the local `pfp.jpg` file and its background uses the grayscale ocean illustration in `hero-ocean.svg`. `webicon.jpg` is the favicon. Browsers may block audible autoplay until a visitor enables sound.
 
-Set `discordUserId` in `portfolio.js` to link the navigation profile and contact button to your Discord profile and fetch its avatar and banner through Netlify.
+Set `discordUserId` in `portfolio.js` to link to your Discord profile and fetch its avatar and optional equipped server tag through Netlify.
 Edit `heroRoles` to change the phrases in the hero typewriter, and `heroSocials.youtube` / `heroSocials.tiktok` to change those icon links. The Discord icon links to the profile selected by `discordUserId`. Replace `pfp.jpg` to change the hero portrait.
-Edit `profileQuote` in `portfolio.js` to change the quoted bio shown on the profile card in Contact.
 
 ## Customize the About widgets
 

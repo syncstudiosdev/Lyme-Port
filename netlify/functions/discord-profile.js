@@ -39,7 +39,10 @@ exports.handler = async (event) => {
       return `https://cdn.discordapp.com/${asset}/${user.id}/${hash}.${format}?size=${size}${animationParameter}`;
     };
     const avatarUrl = discordImageUrl("avatars", user.avatar, 256);
-    const bannerUrl = discordImageUrl("banners", user.banner, 1024);
+    const tag = user.primary_guild?.identity_enabled === true
+      && typeof user.primary_guild.tag === "string"
+      ? user.primary_guild.tag
+      : null;
 
     return {
       statusCode: 200,
@@ -48,7 +51,7 @@ exports.handler = async (event) => {
         username: user.username,
         displayName: user.global_name || user.username,
         avatarUrl,
-        bannerUrl,
+        tag,
       }),
     };
   } catch (error) {

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="pfp.jpg" type="image/jpeg">
+    <link rel="icon" href="webicon.jpg" type="image/jpeg">
     <link rel="stylesheet" href="styles.css">
     <script src="portfolio.js" defer></script>
   </head>
@@ -27,7 +27,6 @@
           <a href="#home" aria-current="page">Home</a>
           <a href="#about">About</a>
           <a href="#work">Games</a>
-          <a href="#contact">Contact</a>
         </div>
       </nav>
     </header>
@@ -36,33 +35,85 @@
       <a href="#home" aria-label="Home" title="Home" aria-current="location"><span></span></a>
       <a href="#about" aria-label="About" title="About"><span></span></a>
       <a href="#work" aria-label="Games" title="Games"><span></span></a>
-      <a href="#contact" aria-label="Contact" title="Contact"><span></span></a>
     </nav>
 
     <main id="main">
       <section class="hero shell" id="home">
         <div class="hero-copy reveal">
-          <img class="hero-avatar" src="pfp.jpg" alt="LyMe profile picture">
-          <div class="hero-details">
-            <h1>LyMe</h1>
-            <h2 class="hero-role" id="hero-role-heading" aria-label="Game Producer, Community Manager, Project Lead">
-              <span id="hero-typewriter" aria-hidden="true">Game Producer</span><span class="hero-caret" aria-hidden="true"></span>
-            </h2>
-            <nav class="hero-socials" aria-label="Social profiles">
-              <a class="hero-social-link" id="hero-discord-link" href="#" aria-label="Discord" title="Discord" hidden>
-                <img class="hero-social-icon" src="discord.png" alt="">
-                <span class="hero-social-tooltip" aria-hidden="true">Discord</span>
-              </a>
-              <a class="hero-social-link" id="hero-youtube-link" href="#" aria-label="YouTube" title="YouTube" hidden>
-                <img class="hero-social-icon" src="youtube.png" alt="">
-                <span class="hero-social-tooltip" aria-hidden="true">YouTube</span>
-              </a>
-              <a class="hero-social-link" id="hero-tiktok-link" href="#" aria-label="TikTok" title="TikTok" hidden>
-                <img class="hero-social-icon" src="tiktok.png" alt="">
-                <span class="hero-social-tooltip" aria-hidden="true">TikTok</span>
-              </a>
-            </nav>
+          <div class="hero-profile">
+            <img class="hero-avatar" src="pfp.jpg" alt="LyMe profile picture">
+            <div class="hero-details">
+              <h1>LyMe</h1>
+              <h2 class="hero-role" id="hero-role-heading" aria-label="Game Producer, Community Manager, Project Lead">
+                <span id="hero-typewriter" aria-hidden="true">Game Producer</span><span class="hero-caret" aria-hidden="true"></span>
+              </h2>
+            </div>
           </div>
+          <aside class="visitor-counter" id="visitor-counter" aria-label="Unique site views">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"></path>
+              <circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+            </svg>
+            <span data-visitor-count aria-live="polite" aria-atomic="true">Loading views…</span>
+          </aside>
+
+          <div class="hero-widgets">
+            <a class="hero-discord-profile" id="hero-discord-profile" href="#" aria-label="Open LyMe's Discord profile" hidden>
+              <div class="hero-discord-content">
+                <span class="hero-discord-avatar-wrap">
+                  <img id="hero-discord-avatar" alt="" hidden>
+                  <span id="hero-discord-avatar-fallback" aria-hidden="true">LM</span>
+                </span>
+                <span class="hero-discord-info">
+                  <span class="hero-discord-name-line">
+                    <strong id="hero-discord-name">LyMe</strong>
+                    <span class="hero-discord-tag" id="hero-discord-tag" hidden></span>
+                  </span>
+                </span>
+              </div>
+            </a>
+
+            <aside class="music-player music-player--hero about-glass-card" aria-label="Music player">
+              <div class="music-spotify-embed" id="music-spotify-embed" hidden></div>
+              <div class="music-track">
+                <img class="music-artwork" id="music-artwork" alt="" hidden>
+                <span class="music-artwork-fallback" id="music-artwork-fallback" aria-hidden="true">♫</span>
+                <div class="music-track-copy">
+                  <h3 id="music-title">No track selected</h3>
+                  <p id="music-artist">Add a licensed track in portfolio.js</p>
+                </div>
+              </div>
+              <div class="music-controls">
+                <span class="music-time" id="music-current-time">0:00</span>
+                <input class="music-progress" id="music-progress" type="range" min="0" max="100" value="0" aria-label="Track position" disabled>
+                <span class="music-time" id="music-duration">0:00</span>
+              </div>
+              <button class="music-play-button" id="music-play" type="button" aria-label="Play track" aria-pressed="false" disabled>
+                <span class="music-play-icon" id="music-play-icon" aria-hidden="true">
+                  <svg class="music-icon music-play-svg" id="music-play-svg" viewBox="0 0 24 24"><path d="M7 4.5 18 12 7 19.5Z"></path></svg>
+                  <svg class="music-icon music-pause-svg" id="music-pause-svg" viewBox="0 0 24 24" hidden><path d="M7 5h3v14H7ZM14 5h3v14h-3Z"></path></svg>
+                </span>
+              </button>
+              <audio id="about-audio" autoplay preload="auto"></audio>
+              <p class="music-status" id="music-status" aria-live="polite">Add a licensed audio source in portfolio.js to enable playback.</p>
+              <a class="music-spotify-link" id="music-open-spotify" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in Spotify ↗</a>
+            </aside>
+          </div>
+
+          <nav class="hero-socials" aria-label="Social profiles">
+            <a class="hero-social-link" id="hero-discord-link" href="#" aria-label="Discord" hidden>
+              <img class="hero-social-icon" src="discord.png" alt="">
+              <span class="hero-social-tooltip" aria-hidden="true">Discord</span>
+            </a>
+            <a class="hero-social-link" id="hero-youtube-link" href="#" aria-label="YouTube" hidden>
+              <img class="hero-social-icon" src="youtube.png" alt="">
+              <span class="hero-social-tooltip" aria-hidden="true">YouTube</span>
+            </a>
+            <a class="hero-social-link" id="hero-tiktok-link" href="#" aria-label="TikTok" hidden>
+              <img class="hero-social-icon" src="tiktok.png" alt="">
+              <span class="hero-social-tooltip" aria-hidden="true">TikTok</span>
+            </a>
+          </nav>
         </div>
         <div class="hero-stats reveal">
           <div class="hero-stat-card"><strong data-count="10" data-suffix="+">10+</strong><span>Projects and<br>communities</span></div>
@@ -144,7 +195,7 @@
                 <button class="video-trigger" type="button" hidden aria-label="Play project video">▶ <span>Watch</span></button>
               </div>
               <div class="game-card-details">
-                <h3 class="project-title"></h3>
+                <div class="project-heading-row"><h3 class="project-title"></h3><span class="project-status" hidden></span></div>
                 <span class="project-role" hidden></span>
                 <p class="project-attribution" hidden></p>
                 <div class="game-metrics"></div>
@@ -168,79 +219,21 @@
         </div>
       </section>
 
-      <section class="contact-section" id="contact">
-        <div class="shell contact-layout">
-          <div class="contact-copy reveal">
-            <p class="section-kicker">Contact</p>
-            <h2>Got a project that needs a producer?</h2>
-            <p>Send me a message on Discord with your project and what you need. I usually reply within a day.</p>
-            <a class="button button-primary" id="contact-discord-link" href="#contact-profile">
-              <span id="contact-discord-label">Message LyMe on Discord</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <span class="contact-note" id="contact-discord-note">Send me a message through my Discord profile.</span>
-          </div>
-          <a class="contact-profile reveal" id="contact-profile" href="#contact-profile" aria-label="Open LyMe's Discord profile">
-            <div class="profile-banner">
-              <img class="profile-banner-image" id="profile-banner-image" alt="" hidden>
-            </div>
-            <div class="profile-content">
-              <span class="contact-avatar-wrap">
-                <img class="contact-avatar" id="contact-avatar" alt="" hidden>
-                <span class="contact-avatar-fallback" id="contact-avatar-fallback" aria-hidden="true">LM</span>
-              </span>
-              <h3 id="contact-discord-name">LyMe</h3>
-              <p class="profile-bio"></p>
-              <span class="profile-open">View Discord profile <span aria-hidden="true">↗</span></span>
-            </div>
-          </a>
-        </div>
-      </section>
     </main>
 
-    <aside class="music-player music-player--floating about-glass-card" aria-label="Music player">
-      <div class="music-spotify-embed" id="music-spotify-embed" hidden></div>
-      <div class="music-track">
-        <img class="music-artwork" id="music-artwork" alt="" hidden>
-        <span class="music-artwork-fallback" id="music-artwork-fallback" aria-hidden="true">♫</span>
-        <div class="music-track-copy">
-          <h3 id="music-title">No track selected</h3>
-          <p id="music-artist">Add a licensed track in portfolio.js</p>
-        </div>
-      </div>
-      <div class="music-controls">
-        <span class="music-time" id="music-current-time">0:00</span>
-        <input class="music-progress" id="music-progress" type="range" min="0" max="100" value="0" aria-label="Track position" disabled>
-        <span class="music-time" id="music-duration">0:00</span>
-      </div>
-      <div class="music-volume-controls" aria-label="Volume controls">
-        <button class="music-volume-toggle" id="music-volume-toggle" type="button" aria-label="Mute audio" aria-pressed="false">
-          <svg id="music-volume-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor"></path>
-            <path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
-          </svg>
-          <svg id="music-muted-icon" viewBox="0 0 24 24" aria-hidden="true" hidden>
-            <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor"></path>
-            <path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
-          </svg>
-        </button>
-        <input class="music-volume-slider" id="music-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
-      </div>
-      <button class="music-play-button" id="music-play" type="button" aria-label="Play track" aria-pressed="false" disabled>
-        <span class="music-play-icon" id="music-play-icon" aria-hidden="true">▶</span>
+    <div class="music-volume-controls" aria-label="Volume controls">
+      <button class="music-volume-toggle" id="music-volume-toggle" type="button" aria-label="Mute audio" aria-pressed="false">
+        <svg id="music-volume-icon" class="music-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Z"></path>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"></path>
+        </svg>
+        <svg id="music-muted-icon" class="music-icon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Z"></path>
+          <path d="m16 9 5 6M21 9l-5 6"></path>
+        </svg>
       </button>
-      <audio id="about-audio" autoplay preload="auto"></audio>
-      <p class="music-status" id="music-status" aria-live="polite">Add a licensed audio source in portfolio.js to enable playback.</p>
-      <a class="music-spotify-link" id="music-open-spotify" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in Spotify ↗</a>
-    </aside>
-
-    <aside class="visitor-counter" id="visitor-counter" aria-label="Unique site views">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"></path>
-        <circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
-      </svg>
-      <span data-visitor-count aria-live="polite" aria-atomic="true">Loading views…</span>
-    </aside>
+      <input class="music-volume-slider" id="music-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+    </div>
 
     <footer class="site-footer">
       <div class="shell">

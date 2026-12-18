@@ -55,7 +55,7 @@ const portfolioConfig = {
       featured: true,
       featuredOrder: 2,
       title: "Oathbound",
-      hidden: true,
+      hidden: false,
       role: "Manager",
       status: "Active",
       banner: "oathboundbanner.png",
@@ -154,8 +154,8 @@ const portfolioConfig = {
       status: "Active",
       banner: "dimensionbanner.png",
       pfp: "dimensionpiece.png",
-      peakCcu: "700+",
-      totalVisits: "50k+",
+      peakCcu: "1k+",
+      totalVisits: "130k+",
       link: "https://www.roblox.com/games/106614865155167/Dimension-Piece",
       discordLink: "https://discord.gg/rentTrnqkJ"
     },
@@ -436,6 +436,13 @@ function updatePortfolio() {
     const isVideoShowcase = project.videoShowcase === true;
     if (isVideoShowcase) card.classList.add("project-card--video-showcase");
     card.querySelector(".project-title").textContent = project.title || "Untitled project";
+    const statusLabel = card.querySelector(".project-status");
+    const projectStatus = typeof project.status === "string" ? project.status.trim().toLowerCase() : "";
+    if (statusLabel && (projectStatus === "active" || projectStatus === "retired")) {
+      statusLabel.textContent = projectStatus === "active" ? "Active" : "Retired";
+      statusLabel.classList.add(`project-status--${projectStatus}`);
+      statusLabel.hidden = false;
+    }
 
     const isRobloxLink = /^https?:\/\/(?:www\.)?roblox\.com\//i.test(project.link || "");
     const hasYoutubePlatform = [project.link, project.video].some((url) =>
@@ -738,6 +745,10 @@ function configureDiscordLinks() {
   for (const link of [navLink, contactLink, contactProfileLink]) {
     if (link) safeExternalLink(link, profileUrl);
   }
+  const heroProfileLink = document.querySelector("#hero-discord-profile");
+  if (heroProfileLink) {
+    safeExternalLink(heroProfileLink, profileUrl);
+  }
   const label = document.querySelector("#contact-discord-label");
   if (label) label.textContent = "Open Discord profile";
   const note = document.querySelector("#contact-discord-note");
@@ -876,7 +887,7 @@ async function configureVisitorCounter() {
         throw new Error("The visitor counter returned an invalid count");
       }
 
-      countElement.textContent = `${new Intl.NumberFormat().format(result.count)} ${result.count === 1 ? "view" : "views"}`;
+      countElement.textContent = new Intl.NumberFormat().format(result.count);
       delete counter.dataset.error;
       reportedError = "";
     } catch (error) {
@@ -1251,7 +1262,12 @@ function configureMusicPlayer(music) {
     const isPlaying = !audio.paused;
     playButton.setAttribute("aria-pressed", String(isPlaying));
     playButton.setAttribute("aria-label", isPlaying ? "Pause track" : "Play track");
-    playIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+    const playSvg = playIcon.querySelector("#music-play-svg");
+    const pauseSvg = playIcon.querySelector("#music-pause-svg");
+    if (playSvg && pauseSvg) {
+      playSvg.hidden = isPlaying;
+      pauseSvg.hidden = !isPlaying;
+    }
   };
   let lastAudibleVolume = audio.volume || 1;
   const updateVolumeControl = () => {
@@ -1318,9 +1334,24 @@ function configureMusicPlayer(music) {
       audio.pause();
     }
   });
+  const startMutedAutoplay = async () => {
+    audio.muted = true;
+    updateVolumeControl();
+    try {
+      await audio.play();
+      status.textContent = "Autoplay started muted because the browser blocks audio. Use the volume control to turn sound on.";
+    } catch (retryError) {
+      if (retryError.name === "NotAllowedError") {
+        status.textContent = "Press play to start. Your browser blocked autoplay.";
+        return;
+      }
+      console.error("Unable to start muted autoplay:", retryError);
+      status.textContent = "Playback failed. Check the track source in portfolio.js.";
+    }
+  };
   audio.play().catch((error) => {
     if (error.name === "NotAllowedError") {
-      status.textContent = "Press play to start. Music continues as you scroll.";
+      void startMutedAutoplay();
       return;
     }
     console.error("Unable to autoplay the configured music track:", error);
@@ -1331,75 +1362,24 @@ function configureMusicPlayer(music) {
 function loadProfileAvatar(avatarUrl) {
   const navName = document.querySelector("#nav-discord-name");
   const contactName = document.querySelector("#contact-discord-name");
-  const displayName = contactName ? contactName.textContent : navName ? navName.textContent : "Discord profile";
+  const heroName = document.querySelector("#hero-discord-name");
+  const displayName = heroName ? heroName.textContent : contactName ? contactName.textContent : navName ? navName.textContent : "Discord profile";
   const navAvatar = document.querySelector("#nav-avatar");
   const navFallback = document.querySelector("#nav-avatar-fallback");
   const contactAvatar = document.querySelector("#contact-avatar");
   const contactFallback = document.querySelector("#contact-avatar-fallback");
+  const heroAvatar = document.querySelector("#hero-discord-avatar");
+  const heroFallback = document.querySelector("#hero-discord-avatar-fallback");
   const avatarLoads = [];
   if (navAvatar && navFallback) avatarLoads.push(setAvatar(navAvatar, navFallback, avatarUrl, displayName));
   if (contactAvatar && contactFallback) {
     avatarLoads.push(setAvatar(contactAvatar, contactFallback, avatarUrl, displayName));
   }
+  if (heroAvatar && heroFallback) {
+    avatarLoads.push(setAvatar(heroAvatar, heroFallback, avatarUrl, displayName));
+  }
 
   return Promise.all(avatarLoads);
-}
-
-function loadProfileBanner(bannerUrl) {
-  loadDiscordBannerBackground(bannerUrl);
-  const image = document.querySelector("#profile-banner-image");
-  if (!image) return Promise.resolve(Boolean(bannerUrl));
-  const banner = image.closest(".profile-banner");
-  if (!bannerUrl) {
-    image.hidden = true;
-    image.removeAttribute("src");
-    banner.classList.remove("has-custom-banner");
-    return Promise.resolve(false);
-  }
-
-  return new Promise((resolve) => {
-    let timeoutId;
-    const finish = (loaded) => {
-      window.clearTimeout(timeoutId);
-      image.onload = null;
-      image.onerror = null;
-      if (!loaded) {
-        image.hidden = true;
-        image.removeAttribute("src");
-        banner.classList.remove("has-custom-banner");
-        loadDiscordBannerBackground();
-      }
-      resolve(loaded);
-    };
-    image.onload = () => finish(true);
-    image.onerror = () => {
-      console.error(`Unable to load profile banner image: ${bannerUrl}`);
-      finish(false);
-    };
-    timeoutId = window.setTimeout(() => {
-      console.error("Timed out loading Discord profile banner");
-      finish(false);
-    }, 12000);
-    image.hidden = false;
-    banner.classList.add("has-custom-banner");
-    image.src = bannerUrl;
-    if (image.complete) {
-      if (image.naturalWidth > 0) finish(true);
-      else {
-        console.error(`Unable to load profile banner image: ${bannerUrl}`);
-        finish(false);
-      }
-    }
-  });
-}
-
-function loadDiscordBannerBackground(bannerUrl) {
-  if (!bannerUrl) {
-    document.documentElement.style.setProperty("--discord-banner-image", "none");
-    return;
-  }
-  const safeUrl = bannerUrl.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-  document.documentElement.style.setProperty("--discord-banner-image", `url("${safeUrl}")`);
 }
 
 function extractImageColors(imageUrl) {
@@ -1599,7 +1579,7 @@ async function applyDiscordTheme(avatarUrl, bannerUrl) {
 async function loadDiscordProfile() {
   const userId = portfolioConfig.discordUserId.trim();
   if (!/^\d{17,20}$/.test(userId)) {
-    await Promise.all([loadProfileAvatar(), loadProfileBanner()]);
+    await loadProfileAvatar();
     return;
   }
 
@@ -1619,23 +1599,22 @@ async function loadDiscordProfile() {
     }
 
     if (profile.username) {
-      for (const name of document.querySelectorAll("#nav-discord-name, #contact-discord-name")) {
+      for (const name of document.querySelectorAll("#nav-discord-name, #contact-discord-name, #hero-discord-name")) {
         name.textContent = profile.displayName || profile.username;
       }
     }
 
-    const pendingLoads = [
-      loadProfileAvatar(profile.avatarUrl),
-      loadProfileBanner(profile.bannerUrl),
-      profile.avatarUrl && profile.bannerUrl
-        ? applyDiscordTheme(profile.avatarUrl, profile.bannerUrl)
-        : Promise.resolve(false),
-    ];
-    const [, , themeApplied] = await Promise.all(pendingLoads);
-    if (themeApplied) document.body.classList.add("discord-theme-ready");
+    const tag = document.querySelector("#hero-discord-tag");
+    if (tag) {
+      const equippedTag = typeof profile.tag === "string" ? profile.tag.trim() : "";
+      tag.textContent = equippedTag;
+      tag.hidden = !equippedTag;
+    }
+
+    await loadProfileAvatar(profile.avatarUrl);
   } catch (error) {
     console.warn(error);
-    await Promise.all([loadProfileAvatar(), loadProfileBanner()]);
+    await loadProfileAvatar();
   }
 }
 
@@ -1860,7 +1839,6 @@ animateHeroStats();
 trackActiveNavigation();
 enableProfileTilt();
 enablePageTransitions();
-restoreCachedDiscordTheme();
 loadDiscordProfile().catch((error) => {
   console.error("Unable to initialize the Discord profile:", error);
 });
