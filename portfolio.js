@@ -1575,6 +1575,53 @@ async function applyDiscordTheme(avatarUrl, bannerUrl) {
   }
 }
 
+function getDiscordPrimaryGuildBadgeUrl(primaryGuild) {
+  const guildId = primaryGuild?.identity_guild_id;
+  const badge = primaryGuild?.badge;
+  if (
+    primaryGuild?.identity_enabled !== true
+    || typeof guildId !== "string"
+    || !/^\d{17,20}$/.test(guildId)
+    || typeof badge !== "string"
+    || !/^[A-Za-z0-9_]+$/.test(badge)
+  ) {
+    return "";
+  }
+  return `https://cdn.discordapp.com/clan-badges/${guildId}/${badge}.png?size=32`;
+}
+
+function renderHeroDiscordTag(tag, iconUrl) {
+  const tagElement = document.querySelector("#hero-discord-tag");
+  const tagLabel = document.querySelector("#hero-discord-tag-label");
+  const tagIcon = document.querySelector("#hero-discord-tag-icon");
+  if (!tagElement || !tagLabel || !tagIcon) return;
+
+  const equippedTag = typeof tag === "string" ? tag.trim() : "";
+  const safeIconUrl = typeof iconUrl === "string"
+    && /^https:\/\/cdn\.discordapp\.com\/clan-badges\/\d{17,20}\/[A-Za-z0-9_]+\.png\?size=32$/.test(iconUrl)
+    ? iconUrl
+    : "";
+  tagLabel.textContent = equippedTag;
+  tagElement.hidden = !equippedTag;
+
+  if (!equippedTag || !safeIconUrl) {
+    tagIcon.hidden = true;
+    tagIcon.removeAttribute("src");
+    return;
+  }
+
+  if (tagIcon.dataset.failedSrc === safeIconUrl) {
+    tagIcon.hidden = true;
+    return;
+  }
+  tagIcon.onerror = () => {
+    tagIcon.dataset.failedSrc = safeIconUrl;
+    tagIcon.hidden = true;
+  };
+  if (tagIcon.getAttribute("src") !== safeIconUrl) tagIcon.src = safeIconUrl;
+  tagIcon.hidden = false;
+}
+
 function renderLanyardPresence(presence) {
   const statusElement = document.querySelector("#hero-discord-status");
   const statusIndicator = document.querySelector("#hero-discord-status-indicator");
@@ -1602,14 +1649,13 @@ function renderLanyardPresence(presence) {
   customStatusElement.hidden = !customStatus;
 
   const discordUser = presence.discord_user;
-  const tagElement = document.querySelector("#hero-discord-tag");
-  if (tagElement && discordUser && Object.prototype.hasOwnProperty.call(discordUser, "primary_guild")) {
-    const equippedTag = discordUser.primary_guild?.identity_enabled === true
-      && typeof discordUser.primary_guild.tag === "string"
-      ? discordUser.primary_guild.tag.trim()
+  if (discordUser && Object.prototype.hasOwnProperty.call(discordUser, "primary_guild")) {
+    const primaryGuild = discordUser.primary_guild;
+    const equippedTag = primaryGuild?.identity_enabled === true
+      && typeof primaryGuild.tag === "string"
+      ? primaryGuild.tag.trim()
       : "";
-    tagElement.textContent = equippedTag;
-    tagElement.hidden = !equippedTag;
+    renderHeroDiscordTag(equippedTag, getDiscordPrimaryGuildBadgeUrl(primaryGuild));
   }
 }
 
@@ -1696,12 +1742,8 @@ async function loadDiscordProfile() {
       }
     }
 
-    const tag = document.querySelector("#hero-discord-tag");
-    if (tag) {
-      const equippedTag = typeof profile.tag === "string" ? profile.tag.trim() : "";
-      tag.textContent = equippedTag;
-      tag.hidden = !equippedTag;
-    }
+    const equippedTag = typeof profile.tag === "string" ? profile.tag.trim() : "";
+    renderHeroDiscordTag(equippedTag, profile.tagIconUrl);
 
     await loadProfileAvatar(profile.avatarUrl);
   } catch (error) {

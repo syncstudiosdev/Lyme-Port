@@ -39,9 +39,19 @@ exports.handler = async (event) => {
       return `https://cdn.discordapp.com/${asset}/${user.id}/${hash}.${format}?size=${size}${animationParameter}`;
     };
     const avatarUrl = discordImageUrl("avatars", user.avatar, 256);
-    const tag = user.primary_guild?.identity_enabled === true
-      && typeof user.primary_guild.tag === "string"
-      ? user.primary_guild.tag
+    const primaryGuild = user.primary_guild;
+    const tag = primaryGuild?.identity_enabled === true
+      && typeof primaryGuild.tag === "string"
+      ? primaryGuild.tag
+      : null;
+    const guildId = primaryGuild?.identity_guild_id;
+    const badge = primaryGuild?.badge;
+    const tagIconUrl = tag
+      && typeof guildId === "string"
+      && /^\d{17,20}$/.test(guildId)
+      && typeof badge === "string"
+      && /^[A-Za-z0-9_]+$/.test(badge)
+      ? `https://cdn.discordapp.com/clan-badges/${guildId}/${badge}.png?size=32`
       : null;
 
     return {
@@ -52,6 +62,7 @@ exports.handler = async (event) => {
         displayName: user.global_name || user.username,
         avatarUrl,
         tag,
+        tagIconUrl,
       }),
     };
   } catch (error) {

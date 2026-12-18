@@ -86,7 +86,9 @@ button { color: inherit; font: inherit; cursor: url("cursor-64.png") 12 10, poin
 .hero-discord-info { min-width:0; display:grid; }
 .hero-discord-name-line { min-width:0; display:flex; align-items:center; gap:8px; }
 .hero-discord-content strong { overflow:hidden; font:800 16px/1.2 var(--font-display); text-overflow:ellipsis; white-space:nowrap; }
-.hero-discord-tag { max-width:110px; overflow:hidden; padding:3px 7px; border:1px solid rgba(255,255,255,.2); border-radius:6px; background:rgba(255,255,255,.1); color:#f4f5f7; font-size:10px; font-weight:800; letter-spacing:.06em; text-overflow:ellipsis; white-space:nowrap; }
+.hero-discord-tag { max-width:110px; display:inline-flex; align-items:center; gap:4px; overflow:hidden; padding:3px 7px; border:1px solid rgba(255,255,255,.2); border-radius:6px; background:rgba(255,255,255,.1); color:#f4f5f7; font-size:10px; font-weight:800; letter-spacing:.06em; white-space:nowrap; }
+.hero-discord-tag-label { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.hero-discord-tag-icon { width:13px; height:13px; flex:0 0 13px; object-fit:contain; }
 .hero > .hero-stats { display: none; }
 .hero-discord-status-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%); white-space:nowrap; }
 .hero-discord-status-indicator { position:absolute; z-index:3; right:-2px; bottom:-1px; width:18px; height:18px; border:3px solid rgba(25,27,32,.98); border-radius:50%; background:#92969d; box-shadow:0 2px 6px rgba(0,0,0,.35); }
@@ -97,7 +99,6 @@ button { color: inherit; font: inherit; cursor: url("cursor-64.png") 12 10, poin
 .hero-discord-status-indicator[data-status="dnd"]::after { position:absolute; top:50%; left:50%; width:7px; height:2px; border-radius:2px; background:#fff; content:""; transform:translate(-50%,-50%); }
 .hero-discord-custom-status { max-width:100%; overflow:hidden; color:#d1d4da; font-size:12px; line-height:1.25; text-overflow:ellipsis; white-space:nowrap; }
 .hero-discord-tag { border-radius:999px; background:rgba(255,255,255,.13); }
-.hero-discord-tag::before { margin-right:4px; color:#fff; content:"◇"; font-size:12px; }
 .hero-discord-content { gap:12px; padding:12px 14px; }
 .hero-discord-avatar-wrap {
   width:64px;
