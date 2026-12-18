@@ -1590,6 +1590,7 @@ function renderLanyardPresence(presence) {
   const status = presence.discord_status;
   statusIndicator.dataset.status = status;
   statusElement.textContent = statusLabels[status];
+  statusIndicator.setAttribute("aria-label", `Discord status: ${statusLabels[status]}`);
 
   const customActivity = Array.isArray(presence.activities)
     ? presence.activities.find((activity) => activity && activity.type === 4)
@@ -1644,6 +1645,7 @@ async function configureLanyardPresence(userId) {
     } catch (error) {
       statusIndicator.dataset.status = "unavailable";
       statusElement.textContent = "Status unavailable";
+      statusIndicator.setAttribute("aria-label", "Discord status unavailable");
       customStatusElement.textContent = "";
       customStatusElement.hidden = true;
       const message = error instanceof Error ? error.message : String(error);

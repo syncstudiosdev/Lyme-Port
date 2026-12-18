@@ -88,12 +88,33 @@ button { color: inherit; font: inherit; cursor: url("cursor-64.png") 12 10, poin
 .hero-discord-content strong { overflow:hidden; font:800 16px/1.2 var(--font-display); text-overflow:ellipsis; white-space:nowrap; }
 .hero-discord-tag { max-width:110px; overflow:hidden; padding:3px 7px; border:1px solid rgba(255,255,255,.2); border-radius:6px; background:rgba(255,255,255,.1); color:#f4f5f7; font-size:10px; font-weight:800; letter-spacing:.06em; text-overflow:ellipsis; white-space:nowrap; }
 .hero > .hero-stats { display: none; }
-.hero-discord-status-row { display:flex; align-items:center; gap:6px; color:#d5d8de; font-size:11px; font-weight:600; line-height:1.2; }
-.hero-discord-status-indicator { width:8px; height:8px; flex:0 0 8px; border-radius:50%; background:#90949b; box-shadow:0 0 8px rgba(144,148,155,.35); }
-.hero-discord-status-indicator[data-status="online"] { background:#43d17d; box-shadow:0 0 8px rgba(67,209,125,.42); }
-.hero-discord-status-indicator[data-status="idle"] { background:#f0b232; box-shadow:0 0 8px rgba(240,178,50,.42); }
-.hero-discord-status-indicator[data-status="dnd"] { background:#ed4245; box-shadow:0 0 8px rgba(237,66,69,.42); }
-.hero-discord-custom-status { max-width:100%; overflow:hidden; color:#c3c7ce; font-size:11px; line-height:1.2; text-overflow:ellipsis; white-space:nowrap; }
+.hero-discord-status-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%); white-space:nowrap; }
+.hero-discord-status-indicator { position:absolute; z-index:3; right:-2px; bottom:-1px; width:18px; height:18px; border:3px solid rgba(25,27,32,.98); border-radius:50%; background:#92969d; box-shadow:0 2px 6px rgba(0,0,0,.35); }
+.hero-discord-status-indicator[data-status="online"] { background:#43d17d; }
+.hero-discord-status-indicator[data-status="idle"] { background:#f0b232; }
+.hero-discord-status-indicator[data-status="dnd"] { background:#ed4245; }
+.hero-discord-status-indicator[data-status="offline"] { background:#747f8d; }
+.hero-discord-status-indicator[data-status="dnd"]::after { position:absolute; top:50%; left:50%; width:7px; height:2px; border-radius:2px; background:#fff; content:""; transform:translate(-50%,-50%); }
+.hero-discord-custom-status { max-width:100%; overflow:hidden; color:#d1d4da; font-size:12px; line-height:1.25; text-overflow:ellipsis; white-space:nowrap; }
+.hero-discord-tag { border-radius:999px; background:rgba(255,255,255,.13); }
+.hero-discord-tag::before { margin-right:4px; color:#fff; content:"◇"; font-size:12px; }
+.hero-discord-content { gap:12px; padding:12px 14px; }
+.hero-discord-avatar-wrap {
+  width:64px;
+  height:64px;
+  flex-basis:64px;
+  overflow:visible;
+  border-radius:50%;
+}
+.hero-discord-avatar-wrap .hero-discord-status-indicator {
+  inset:auto;
+  right:-2px;
+  bottom:-1px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+}
+.hero-discord-info { gap:3px; }
 .button { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 15px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; font-weight: 700; transition: transform .2s ease, background .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { border-color: #fff; background: #e6e8ec; color: #17191d; box-shadow: 0 8px 26px rgba(255,255,255,.1); }
@@ -1065,4 +1086,24 @@ body {
   .project-card--work .game-card-details {
     min-height: 145px;
   }
+
+  .hero-discord-profile {
+    min-height: 118px;
+  }
+}
+
+.hero-discord-profile {
+  align-self: stretch;
+  min-height: 132px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 7px),
+    linear-gradient(115deg, rgba(10,12,16,.76), rgba(24,27,32,.64) 52%, rgba(12,14,18,.76));
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+.hero-discord-avatar-wrap > span:not(.hero-discord-status-indicator) {
+  z-index: 1;
+  color: #f4f5f7;
 }
