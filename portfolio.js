@@ -1622,6 +1622,37 @@ function renderHeroDiscordTag(tag, iconUrl) {
   tagIcon.hidden = false;
 }
 
+function renderDiscordCustomStatus(element, activity) {
+  const statusText = typeof activity?.state === "string" ? activity.state.trim() : "";
+  const emoji = activity?.emoji;
+  const emojiName = typeof emoji?.name === "string" ? emoji.name.trim() : "";
+  const emojiId = typeof emoji?.id === "string" && /^\d{17,20}$/.test(emoji.id)
+    ? emoji.id
+    : "";
+  element.replaceChildren();
+
+  if (emojiId) {
+    const extension = emoji.animated === true ? "gif" : "png";
+    const image = document.createElement("img");
+    image.className = "hero-discord-custom-status-emoji";
+    image.alt = emojiName ? `:${emojiName}:` : "";
+    image.src = `https://cdn.discordapp.com/emojis/${emojiId}.${extension}?size=32`;
+    image.onerror = () => {
+      if (emojiName) image.replaceWith(document.createTextNode(`:${emojiName}:`));
+      else image.remove();
+    };
+    element.append(image);
+  } else if (emojiName) {
+    element.append(document.createTextNode(emojiName));
+  }
+
+  if (statusText) {
+    if (element.childNodes.length) element.append(document.createTextNode(" "));
+    element.append(document.createTextNode(statusText));
+  }
+  element.hidden = element.childNodes.length === 0;
+}
+
 function renderLanyardPresence(presence) {
   const statusElement = document.querySelector("#hero-discord-status");
   const statusIndicator = document.querySelector("#hero-discord-status-indicator");
@@ -1642,11 +1673,7 @@ function renderLanyardPresence(presence) {
   const customActivity = Array.isArray(presence.activities)
     ? presence.activities.find((activity) => activity && activity.type === 4)
     : null;
-  const customText = typeof customActivity?.state === "string" ? customActivity.state.trim() : "";
-  const customEmoji = typeof customActivity?.emoji?.name === "string" ? customActivity.emoji.name.trim() : "";
-  const customStatus = [customEmoji, customText].filter(Boolean).join(" ");
-  customStatusElement.textContent = customStatus;
-  customStatusElement.hidden = !customStatus;
+  renderDiscordCustomStatus(customStatusElement, customActivity);
 
   const discordUser = presence.discord_user;
   if (discordUser && Object.prototype.hasOwnProperty.call(discordUser, "primary_guild")) {

@@ -98,6 +98,7 @@ button { color: inherit; font: inherit; cursor: url("cursor-64.png") 12 10, poin
 .hero-discord-status-indicator[data-status="offline"] { background:#747f8d; }
 .hero-discord-status-indicator[data-status="dnd"]::after { position:absolute; top:50%; left:50%; width:7px; height:2px; border-radius:2px; background:#fff; content:""; transform:translate(-50%,-50%); }
 .hero-discord-custom-status { max-width:100%; overflow:hidden; color:#d1d4da; font-size:12px; line-height:1.25; text-overflow:ellipsis; white-space:nowrap; }
+.hero-discord-custom-status-emoji { width:15px; height:15px; margin-right:4px; object-fit:contain; vertical-align:-3px; }
 .hero-discord-tag { border-radius:999px; background:rgba(255,255,255,.13); }
 .hero-discord-content { gap:12px; padding:12px 14px; }
 .hero-discord-avatar-wrap {
@@ -1097,14 +1098,49 @@ body {
   align-self: stretch;
   min-height: 132px;
   background:
-    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 7px),
-    linear-gradient(115deg, rgba(10,12,16,.76), rgba(24,27,32,.64) 52%, rgba(12,14,18,.76));
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+    linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.045) 48%, transparent 76%),
+    radial-gradient(ellipse at 90% 0%, rgba(255,255,255,.15), transparent 44%),
+    rgba(255,255,255,.045);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px rgba(255,255,255,.22),
+    inset 0 -1px rgba(255,255,255,.06);
+  backdrop-filter: blur(var(--glass-blur)) saturate(175%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(175%) brightness(1.06);
 }
 
 .hero-discord-avatar-wrap > span:not(.hero-discord-status-indicator) {
   z-index: 1;
   color: #f4f5f7;
+}
+
+.hero-discord-tag {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgba(255,255,255,.3);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.035) 62%),
+    rgba(255,255,255,.045);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.22),
+    inset 0 -1px rgba(255,255,255,.06),
+    0 4px 12px rgba(0,0,0,.16);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+}
+
+.hero-discord-tag::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255,255,255,.2), transparent 42%, rgba(255,255,255,.025));
+  content: "";
+  pointer-events: none;
+}
+
+.hero-discord-tag > * {
+  position: relative;
+  z-index: 1;
 }
