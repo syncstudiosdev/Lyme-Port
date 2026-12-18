@@ -87,7 +87,7 @@ In `portfolio.js`, add an object to `portfolioConfig.projects` for each studio o
 
 ## Profile images and links
 
-The Discord avatar and equipped primary-guild tag are fetched through the Netlify Discord profile function. Set `DISCORD_API_TOKEN` in Netlify's environment variables, and keep `discordUserId` set in `portfolio.js`. The API token is never sent to the browser. The function does not load profile banners. The hero portrait uses the local `pfp.jpg` file and its background uses the grayscale ocean illustration in `hero-ocean.svg`. `webicon.jpg` is the favicon. Browsers may block audible autoplay until a visitor enables sound.
+The Discord avatar and equipped primary-guild tag are fetched through the Netlify Discord profile function. Set `DISCORD_API_TOKEN` in Netlify's environment variables, and keep `discordUserId` set in `portfolio.js`. The API token is never sent to the browser. Lanyard provides the hero card's current presence and custom status; its REST endpoint refreshes every 30 seconds while the page is visible. Lanyard does not provide a last-online timestamp, so an offline user displays as **Offline**. The function does not load profile banners. The hero portrait uses the local `pfp.jpg` file and its background uses the grayscale ocean illustration in `hero-ocean.svg`. `webicon.jpg` is the favicon. Browsers may block audible autoplay until a visitor enables sound.
 
 Set `discordUserId` in `portfolio.js` to link to your Discord profile and fetch its avatar and optional equipped server tag through Netlify.
 Edit `heroRoles` to change the phrases in the hero typewriter, and `heroSocials.youtube` / `heroSocials.tiktok` to change those icon links. The Discord icon links to the profile selected by `discordUserId`. Replace `pfp.jpg` to change the hero portrait.
@@ -99,7 +99,7 @@ Edit `portfolioConfig.about` in `portfolio.js`:
 - `description` - the paragraph shown beneath **About me**.
 - `timeZone` - an IANA timezone such as `"America/Los_Angeles"` or `"Europe/London"`. The analog and digital clocks update automatically.
 - `servers` - an array of `{ name, description, icon, banner, online, members, link, linkLabel }` entries. `name` is required; the other fields are optional. `icon` and `banner` are image paths relative to the site files. `online` and `members` are displayed as configured; leave the array empty until you add your own servers.
-- `music` - set `title`, `artist`, `artwork`, and `source` for the player. Use a Spotify track URL to show Spotify's player or a local audio file (such as an MP3) for the full file. Playback time and seeking sync with the timeline, and audio keeps playing while visitors scroll. The site attempts autoplay, but browsers may require visitors to press play. For audio files, `source` can be a relative file path or an HTTP(S) URL. Only use audio you have permission to publish.
+- `music` - set `title`, `artist`, `artwork`, and `source` for the player. Use a Spotify track URL to show Spotify's player or a local audio file (such as an MP3) for the full file. Audio files start at 50% volume, attempt autoplay, and loop when they end; browsers may block audible autoplay, in which case playback is retried muted and the visitor can unmute it. Playback time and seeking sync with the timeline, and audio keeps playing while visitors scroll. For audio files, `source` can be a relative file path or an HTTP(S) URL. Only use audio you have permission to publish.
 
 For example:
 

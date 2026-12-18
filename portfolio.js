@@ -2,6 +2,7 @@ const portfolioConfig = {
   // Used to link directly to the Discord profile.
   discordUserId: "1270007167541575854",
   discordProfileEndpoint: "/.netlify/functions/discord-profile",
+  lanyardEndpoint: "https://api.lanyard.rest/v1/users",
   visitorCounterEndpoint: "/.netlify/functions/visitor-count",
   profileQuote: "I help game teams plan, communicate and ship, while building communities players want to return to.",
   heroRoles: ["Game Producer", "Community Manager", "Project Lead"],
@@ -887,7 +888,7 @@ async function configureVisitorCounter() {
         throw new Error("The visitor counter returned an invalid count");
       }
 
-      countElement.textContent = new Intl.NumberFormat().format(result.count);
+      countElement.textContent = `${new Intl.NumberFormat().format(result.count)} views`;
       delete counter.dataset.error;
       reportedError = "";
     } catch (error) {
@@ -1245,7 +1246,10 @@ function configureMusicPlayer(music) {
 
   audio.src = sourceUrl.href;
   audio.autoplay = true;
+  audio.loop = true;
   audio.preload = "auto";
+  audio.volume = 0.5;
+  audio.muted = false;
   playButton.disabled = false;
   progress.disabled = true;
   status.textContent = "Starting track. If autoplay is blocked, press play.";
@@ -1269,7 +1273,7 @@ function configureMusicPlayer(music) {
       pauseSvg.hidden = !isPlaying;
     }
   };
-  let lastAudibleVolume = audio.volume || 1;
+  let lastAudibleVolume = 0.5;
   const updateVolumeControl = () => {
     const isMuted = audio.muted || audio.volume === 0;
     volumeSlider.value = isMuted ? "0" : String(audio.volume);
@@ -1289,11 +1293,6 @@ function configureMusicPlayer(music) {
   audio.addEventListener("pause", () => {
     updatePlaybackButton();
     if (!audio.ended) status.textContent = "Paused. Press play to resume.";
-  });
-  audio.addEventListener("ended", () => {
-    updatePlaybackButton();
-    updateProgress();
-    status.textContent = "Track finished. Press play to listen again.";
   });
   audio.addEventListener("error", () => {
     console.error("Unable to load the configured music track", audio.error);
@@ -1576,12 +1575,103 @@ async function applyDiscordTheme(avatarUrl, bannerUrl) {
   }
 }
 
+function renderLanyardPresence(presence) {
+  const statusElement = document.querySelector("#hero-discord-status");
+  const statusIndicator = document.querySelector("#hero-discord-status-indicator");
+  const customStatusElement = document.querySelector("#hero-discord-custom-status");
+  if (!statusElement || !statusIndicator || !customStatusElement) return;
+
+  const statusLabels = {
+    online: "Online",
+    idle: "Idle",
+    dnd: "Do Not Disturb",
+    offline: "Offline",
+  };
+  const status = presence.discord_status;
+  statusIndicator.dataset.status = status;
+  statusElement.textContent = statusLabels[status];
+
+  const customActivity = Array.isArray(presence.activities)
+    ? presence.activities.find((activity) => activity && activity.type === 4)
+    : null;
+  const customText = typeof customActivity?.state === "string" ? customActivity.state.trim() : "";
+  const customEmoji = typeof customActivity?.emoji?.name === "string" ? customActivity.emoji.name.trim() : "";
+  const customStatus = [customEmoji, customText].filter(Boolean).join(" ");
+  customStatusElement.textContent = customStatus;
+  customStatusElement.hidden = !customStatus;
+
+  const discordUser = presence.discord_user;
+  const tagElement = document.querySelector("#hero-discord-tag");
+  if (tagElement && discordUser && Object.prototype.hasOwnProperty.call(discordUser, "primary_guild")) {
+    const equippedTag = discordUser.primary_guild?.identity_enabled === true
+      && typeof discordUser.primary_guild.tag === "string"
+      ? discordUser.primary_guild.tag.trim()
+      : "";
+    tagElement.textContent = equippedTag;
+    tagElement.hidden = !equippedTag;
+  }
+}
+
+async function configureLanyardPresence(userId) {
+  const statusElement = document.querySelector("#hero-discord-status");
+  const statusIndicator = document.querySelector("#hero-discord-status-indicator");
+  const customStatusElement = document.querySelector("#hero-discord-custom-status");
+  if (!statusElement || !statusIndicator || !customStatusElement) return;
+
+  let requestPending = false;
+  let reportedError = "";
+  const updatePresence = async () => {
+    if (requestPending) return;
+    requestPending = true;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+
+    try {
+      const response = await fetch(`${portfolioConfig.lanyardEndpoint}/${encodeURIComponent(userId)}`, {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(`Lanyard request failed: ${response.status}`);
+      const result = await response.json();
+      if (!result || result.success !== true || !result.data
+        || !["online", "idle", "dnd", "offline"].includes(result.data.discord_status)) {
+        throw new Error("Lanyard returned an invalid presence response");
+      }
+
+      renderLanyardPresence(result.data);
+      reportedError = "";
+    } catch (error) {
+      statusIndicator.dataset.status = "unavailable";
+      statusElement.textContent = "Status unavailable";
+      customStatusElement.textContent = "";
+      customStatusElement.hidden = true;
+      const message = error instanceof Error ? error.message : String(error);
+      if (message !== reportedError) console.warn("Unable to load Lanyard presence:", error);
+      reportedError = message;
+    } finally {
+      window.clearTimeout(timeoutId);
+      requestPending = false;
+    }
+  };
+
+  await updatePresence();
+  window.setInterval(() => {
+    if (document.visibilityState === "visible") void updatePresence();
+  }, 30000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") void updatePresence();
+  });
+}
+
 async function loadDiscordProfile() {
   const userId = portfolioConfig.discordUserId.trim();
   if (!/^\d{17,20}$/.test(userId)) {
     await loadProfileAvatar();
     return;
   }
+
+  void configureLanyardPresence(userId);
 
   try {
     const controller = new AbortController();
